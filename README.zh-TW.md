@@ -437,7 +437,6 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - [KuLvo/milk-v_duo_oled_driver](https://github.com/KuLvo/milk-v_duo_oled_driver) — 0.96 吋 OLED 驅動 · 3★
 - [queenkjuul/aic8800-milkv-duos](https://github.com/queenkjuul/aic8800-milkv-duos) — AIC8800 WiFi+BT 適配
 - [GrootLiu/milkv-duo-rtl8723du](https://github.com/GrootLiu/milkv-duo-rtl8723du) — RTL8723DU WiFi 移植
-- [Tactical-TV-Remote/infrared_milkv](https://github.com/Tactical-TV-Remote/infrared_milkv) — 紅外線收發（Rust）
 - [harshareddy1611/milkv-duo-s-baremetal-drivers](https://github.com/harshareddy1611/milkv-duo-s-baremetal-drivers) — Duo S 裸機 GPIO/UART
 - [wanghengZzz/Milkv-Duo-FreeRTOS-DMA](https://github.com/wanghengZzz/Milkv-Duo-FreeRTOS-DMA) — FreeRTOS DMA HAL
 - [qtopie/mt7603u](https://github.com/qtopie/mt7603u) — MediaTek MT7603U（USB 802.11n 2T2R）的 mac80211 驅動，C 骨架加 `no_std` Rust 邏輯；在 Duo S（SG2000，Linux 5.10.4 musl）上實測 USB 列舉、韌體載入、掃描與 RSSI、AP 模式、monitor 模式，README 給出對著 Duo SDK 核心樹交叉編譯的步驟 · 4★
@@ -500,7 +499,7 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - [k0059/duo-buildroot-sdk-v2](https://gitee.com/k0059/duo-buildroot-sdk-v2) — SDK V2 的 sg200x-evb 分支
 - [xju_kjc/duo-buildroot-sdk](https://gitee.com/xju_kjc/duo-buildroot-sdk) — V1 SDK 完整映像檔（中/日/英 README）
 
-**中文教學與文章（22 篇）**
+**中文教學與文章（23 篇）**
 
 - 博客園 [milkv-duo 啟動流程分析：手動建置 fip.bin [1/2]](https://www.cnblogs.com/maomaotou-thu/p/17765721.html) · [2/2](https://www.cnblogs.com/maomaotou-thu/p/17766024.html) · [手動建置 boot.sd](https://www.cnblogs.com/maomaotou-thu/p/17767315.html) — 想搞懂啟動鏈必讀
 - 博客園 [Milk-V Duo S 使用報告](https://www.cnblogs.com/BiaoZyx/p/18956632) — 開箱到週邊試用，含踩坑
@@ -510,7 +509,7 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - 博客園 [milkv duo 256M 使用 Debian 系統](https://www.cnblogs.com/GrootStudy/p/18225934)
 - 博客園 [milkV-duo 的 Linux 開發環境建置](https://www.cnblogs.com/yzh0526/p/18098794)
 - 博客園 [milk-v duo 開機引導進入 rust 程式](https://www.cnblogs.com/longxiangam/p/19640491)
-- 掘金 [milkv-duo 開發環境建置 & 燒錄](https://juejin.cn/post/7269416466314821668) · [打包 SDK 時遇到的問題及解決](https://juejin.cn/post/7269417409370505235) · [小奶板點燈 & sensor bring up](https://juejin.cn/post/7269644295588659261) · [image burn](https://juejin.cn/post/7269424598260334648) · [milkv 256duo 初品](https://juejin.cn/post/7355829021311238182)
+- 掘金 [milkv-duo 開發環境建置 & 燒錄](https://juejin.cn/post/7269416466314821668) · [打包 SDK 時遇到的問題及解決](https://juejin.cn/post/7269417409370505235) · [小奶板點燈 & sensor bring up](https://juejin.cn/post/7269644295588659261) · [image burn](https://juejin.cn/post/7269424598260334648) · [milkv 256duo 初品](https://juejin.cn/post/7355829021311238182) · [把 Duo S 變成 Wi-Fi AP](https://juejin.cn/post/7712110170349027391)
 - B 站專欄 [Milk-v Duo：35 塊帶 TPU 1GHz 的 Linux 開發板](https://www.bilibili.com/read/cv24253633) · [Linux 與 RTOS 雙核開發實務](https://www.bilibili.com/read/cv27449966) · [Duo S 部署 PicoClaw 完整教程](https://www.bilibili.com/read/cv46804507) · [Ubuntu 20.04 詳細編譯環境建置指南](https://www.bilibili.com/read/cv24743710)
 
 > **CSDN 與知乎暫缺**：這兩個站在本機網路下回傳 521 / 403（瀏覽器直連同樣被攔），無法通過「頁面確實存在」的驗證，因此不收未經核實的連結。RT-Thread 問答社群 `club.rt-thread.org` 同樣被 WAF 攔截。等能直連時再補。
