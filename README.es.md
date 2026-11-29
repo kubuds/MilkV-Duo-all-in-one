@@ -437,7 +437,6 @@ Clasificados por uso. El número de estrellas y la fecha del último commit son 
 - [KuLvo/milk-v_duo_oled_driver](https://github.com/KuLvo/milk-v_duo_oled_driver) — controlador para OLED de 0,96 pulgadas · 3★
 - [queenkjuul/aic8800-milkv-duos](https://github.com/queenkjuul/aic8800-milkv-duos) — adaptación del AIC8800 WiFi+BT
 - [GrootLiu/milkv-duo-rtl8723du](https://github.com/GrootLiu/milkv-duo-rtl8723du) — port del RTL8723DU WiFi
-- [Tactical-TV-Remote/infrared_milkv](https://github.com/Tactical-TV-Remote/infrared_milkv) — transmisor/receptor de infrarrojos (Rust)
 - [harshareddy1611/milkv-duo-s-baremetal-drivers](https://github.com/harshareddy1611/milkv-duo-s-baremetal-drivers) — GPIO/UART bare metal en el Duo S
 - [wanghengZzz/Milkv-Duo-FreeRTOS-DMA](https://github.com/wanghengZzz/Milkv-Duo-FreeRTOS-DMA) — HAL de DMA para FreeRTOS
 - [qtopie/mt7603u](https://github.com/qtopie/mt7603u) — driver mac80211 para el MediaTek MT7603U (USB 802.11n 2T2R): esqueleto en C más lógica en `no_std` Rust; verificado en la Duo S (SG2000, Linux 5.10.4 musl) para enumeración USB, carga de firmware, escaneo y RSSI, modo AP y modo monitor, con pasos en el README para compilar de forma cruzada contra el árbol del kernel del SDK del Duo · 4★
@@ -500,7 +499,7 @@ Clasificados por uso. El número de estrellas y la fecha del último commit son 
 - [k0059/duo-buildroot-sdk-v2](https://gitee.com/k0059/duo-buildroot-sdk-v2) — rama sg200x-evb del SDK V2
 - [xju_kjc/duo-buildroot-sdk](https://gitee.com/xju_kjc/duo-buildroot-sdk) — espejo completo del SDK V1 (README en chino/japonés/inglés)
 
-**Tutoriales y artículos en chino (22)**
+**Tutoriales y artículos en chino (23)**
 
 - 博客园 [Análisis del proceso de arranque de milkv-duo: compilar fip.bin a mano [1/2]](https://www.cnblogs.com/maomaotou-thu/p/17765721.html) · [2/2](https://www.cnblogs.com/maomaotou-thu/p/17766024.html) · [compilar boot.sd a mano](https://www.cnblogs.com/maomaotou-thu/p/17767315.html) — lectura imprescindible para entender la cadena de arranque
 - 博客园 [Informe de uso del Milk-V Duo S](https://www.cnblogs.com/BiaoZyx/p/18956632) — del unboxing a las pruebas de periféricos, con los problemas encontrados
@@ -510,7 +509,7 @@ Clasificados por uso. El número de estrellas y la fecha del último commit son 
 - 博客园 [Uso de Debian en el milkv duo 256M](https://www.cnblogs.com/GrootStudy/p/18225934)
 - 博客园 [Preparación del entorno de desarrollo Linux para el milkV-duo](https://www.cnblogs.com/yzh0526/p/18098794)
 - 博客园 [Arrancar directamente un programa en Rust en el milk-v duo](https://www.cnblogs.com/longxiangam/p/19640491)
-- 掘金 [Preparación del entorno y grabación del milkv-duo](https://juejin.cn/post/7269416466314821668) · [Problemas al empaquetar el SDK y cómo resolverlos](https://juejin.cn/post/7269417409370505235) · [Encender un LED y poner en marcha el sensor en la placa 小奶板](https://juejin.cn/post/7269644295588659261) · [image burn](https://juejin.cn/post/7269424598260334648) · [Primeras impresiones del milkv 256duo](https://juejin.cn/post/7355829021311238182)
+- 掘金 [Preparación del entorno y grabación del milkv-duo](https://juejin.cn/post/7269416466314821668) · [Problemas al empaquetar el SDK y cómo resolverlos](https://juejin.cn/post/7269417409370505235) · [Encender un LED y poner en marcha el sensor en la placa 小奶板](https://juejin.cn/post/7269644295588659261) · [image burn](https://juejin.cn/post/7269424598260334648) · [Primeras impresiones del milkv 256duo](https://juejin.cn/post/7355829021311238182) · [Convertir el Duo S en un punto de acceso Wi-Fi](https://juejin.cn/post/7712110170349027391)
 - Columna de Bilibili [Milk-v Duo: una placa de desarrollo Linux de 35 yuanes con TPU a 1 GHz](https://www.bilibili.com/read/cv24253633) · [Desarrollo de doble núcleo con Linux y RTOS en la práctica](https://www.bilibili.com/read/cv27449966) · [Tutorial completo para desplegar PicoClaw en el Duo S](https://www.bilibili.com/read/cv46804507) · [Guía detallada para preparar el entorno de compilación en Ubuntu 20.04](https://www.bilibili.com/read/cv24743710)
 
 > **CSDN y Zhihu están pendientes**: desde la red de este equipo ambos sitios devuelven 521 / 403 (el acceso directo desde el navegador también queda bloqueado), así que no superan la comprobación de «la página existe realmente» y no se incluyen enlaces sin verificar. La comunidad de preguntas de RT-Thread, `club.rt-thread.org`, también está bloqueada por un WAF. Se añadirán cuando sea posible conectarse directamente.

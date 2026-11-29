@@ -437,7 +437,6 @@
 - [KuLvo/milk-v_duo_oled_driver](https://github.com/KuLvo/milk-v_duo_oled_driver) — драйвер OLED 0,96 дюйма · 3★
 - [queenkjuul/aic8800-milkv-duos](https://github.com/queenkjuul/aic8800-milkv-duos) — поддержка AIC8800 WiFi+BT
 - [GrootLiu/milkv-duo-rtl8723du](https://github.com/GrootLiu/milkv-duo-rtl8723du) — порт WiFi RTL8723DU
-- [Tactical-TV-Remote/infrared_milkv](https://github.com/Tactical-TV-Remote/infrared_milkv) — приём и передача ИК (Rust)
 - [harshareddy1611/milkv-duo-s-baremetal-drivers](https://github.com/harshareddy1611/milkv-duo-s-baremetal-drivers) — bare-metal GPIO/UART для Duo S
 - [wanghengZzz/Milkv-Duo-FreeRTOS-DMA](https://github.com/wanghengZzz/Milkv-Duo-FreeRTOS-DMA) — FreeRTOS DMA HAL
 - [qtopie/mt7603u](https://github.com/qtopie/mt7603u) — драйвер mac80211 для MediaTek MT7603U (USB 802.11n 2T2R): каркас на C плюс логика на `no_std` Rust; на Duo S (SG2000, Linux 5.10.4 musl) проверены перечисление USB, загрузка прошивки, сканирование и RSSI, режим AP и monitor; в README описана кросс-сборка под дерево ядра из Duo SDK · 4★
@@ -500,7 +499,7 @@
 - [k0059/duo-buildroot-sdk-v2](https://gitee.com/k0059/duo-buildroot-sdk-v2) — ветка sg200x-evb SDK V2
 - [xju_kjc/duo-buildroot-sdk](https://gitee.com/xju_kjc/duo-buildroot-sdk) — полное зеркало SDK V1 (README на китайском/японском/английском)
 
-**Китайские руководства и статьи (22 материала)**
+**Китайские руководства и статьи (23 материала)**
 
 - 博客园 [milkv-duo 启动流程分析：手动构建 fip.bin [1/2]](https://www.cnblogs.com/maomaotou-thu/p/17765721.html) · [2/2](https://www.cnblogs.com/maomaotou-thu/p/17766024.html) · [手动构建 boot.sd](https://www.cnblogs.com/maomaotou-thu/p/17767315.html) — обязательно к прочтению, если хотите разобраться в цепочке загрузки
 - 博客园 [Milk-V Duo S 使用报告](https://www.cnblogs.com/BiaoZyx/p/18956632) — от распаковки до проверки периферии, включая подводные камни
@@ -510,7 +509,7 @@
 - 博客园 [milkv duo 256M 使用 Debian 系统](https://www.cnblogs.com/GrootStudy/p/18225934)
 - 博客园 [milkV-duo 的 Linux 开发环境搭建](https://www.cnblogs.com/yzh0526/p/18098794)
 - 博客园 [milk-v duo 开机引导进入 rust 程序](https://www.cnblogs.com/longxiangam/p/19640491)
-- 掘金 [milkv-duo 开发环境搭建 & 烧录](https://juejin.cn/post/7269416466314821668) · [打包 SDK 时遇到的问题及解决](https://juejin.cn/post/7269417409370505235) · [小奶板点灯 & sensor bring up](https://juejin.cn/post/7269644295588659261) · [image burn](https://juejin.cn/post/7269424598260334648) · [milkv 256duo 初品](https://juejin.cn/post/7355829021311238182)
+- 掘金 [milkv-duo 开发环境搭建 & 烧录](https://juejin.cn/post/7269416466314821668) · [打包 SDK 时遇到的问题及解决](https://juejin.cn/post/7269417409370505235) · [小奶板点灯 & sensor bring up](https://juejin.cn/post/7269644295588659261) · [image burn](https://juejin.cn/post/7269424598260334648) · [milkv 256duo 初品](https://juejin.cn/post/7355829021311238182) · [Превращаем Duo S в точку доступа Wi-Fi](https://juejin.cn/post/7712110170349027391)
 - B 站专栏 [Milk-v Duo：35 块带 TPU 1GHz 的 Linux 开发板](https://www.bilibili.com/read/cv24253633) · [Linux 与 RTOS 双核开发实践](https://www.bilibili.com/read/cv27449966) · [Duo S 部署 PicoClaw 完整教程](https://www.bilibili.com/read/cv46804507) · [Ubuntu 20.04 详细编译环境搭建指南](https://www.bilibili.com/read/cv24743710)
 
 > **CSDN и 知乎 пока отсутствуют**: в этой сети оба сайта отвечают 521 / 403 (прямой заход из браузера тоже блокируется), поэтому проверку «страница действительно существует» они не проходят, и непроверенные ссылки не добавляются. Вопросно-ответное сообщество RT-Thread `club.rt-thread.org` также блокируется WAF. Добавим, когда появится прямой доступ.
