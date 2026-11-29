@@ -125,14 +125,15 @@ Die offizielle Download-Seite enthält eine [Tabelle der Drittanbieter-Images](h
 
 - [Fedora-41-Mirror](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/Duo256M/images/latest/)
 - [Debian (Fishwaldo / sophgo-sg200x-debian)](https://github.com/Fishwaldo/sophgo-sg200x-debian/releases/tag/v1.4.0) – neueste Version v1.4.0 (2024-06-01), bringt eMMC-Unterstützung für den Duo S
-- [Debian sid (scpcom / sophgo-sg200x-debian)](https://github.com/scpcom/sophgo-sg200x-debian/releases) – deckt Duo 256M und Duo S ab (SD-Karten- und eMMC-Images); aktuell v1.9.27 (2026-11-19), Kernel auf 6.12 aktualisiert
+- [Debian sid (scpcom / sophgo-sg200x-debian)](https://github.com/scpcom/sophgo-sg200x-debian/releases) – deckt Duo 256M und Duo S ab (SD-Karten- und eMMC-Images); aktuell v1.9.28 (2026-11-29), Kernel auf 6.12 aktualisiert
 - [Ubuntu 22.04](https://github.com/ambraglow/milkv-duo-ubuntu) · [Arch Linux](https://community.milkv.io/t/debian-arch-linux-on-milkv-duo-256m-milkv-duo-256m-debian-arch-linux/1110) · [Alpine Linux](https://github.com/cwt/duo-buildroot-sdk/releases/tag/poc1)
 
 ### Duo S (SG2000)
 
 - [Fedora-41-Mirror](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/DuoS/images/latest/) – Standardkonto `root` / Passwort `riscv`
-- [Debian (scpcom)](https://github.com/scpcom/sophgo-sg200x-debian/releases) – zwei Kontosätze: `root`/`rv` und `debian`/`rv`; aktuell v1.9.27 (2026-11-19)
+- [Debian (scpcom)](https://github.com/scpcom/sophgo-sg200x-debian/releases) – zwei Kontosätze: `root`/`rv` und `debian`/`rv`; aktuell v1.9.28 (2026-11-29)
 - [NuttX (lupyuen)](https://github.com/lupyuen/nuttx-sg2000/releases) – fertiges Image, um NuttX auf dem Duo S zu betreiben
+- [Armbian](https://www.armbian.com/milkv-duos-arm/) · [RISC-V-Version](https://www.armbian.com/milkv-duos-riscv/) – mit 26.11.3 vom 2026-11-25 vom Community-Support (CSC) auf offiziellen Standard-Support gehoben: getrennte Images für ARM und RISC-V, Edge-Kernel 7.3.6, Ubuntu 26.04 / Debian 13 Minimal
 
 ---
 
