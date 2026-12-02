@@ -453,7 +453,7 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 - [xmdjy/milkv-car](https://github.com/xmdjy/milkv-car) — Duo ベースのスマートカー
 - [Arielfoever/milkv-duo-yolo11](https://github.com/Arielfoever/milkv-duo-yolo11) — YOLO11 デプロイ
 - [Basicname/SG200x_GC2083_Yolov8_11](https://github.com/Basicname/SG200x_GC2083_Yolov8_11) — YOLOv8/11 + GC2083 の単一ファイルデプロイ
-- [chius-me/globi-v](https://github.com/chius-me/globi-v) — Duo S 上の視覚障害者支援システム
+- [chius-cc/globi-v](https://github.com/chius-cc/globi-v) — Duo S 上の視覚障害者支援システム
 - [f3jry/milkv-duo-xmrsigner](https://github.com/f3jry/milkv-duo-xmrsigner) — Monero コールドウォレットの Duo 移植
 - [sdwood68/MilkV_Duo_S_Camera](https://github.com/sdwood68/MilkV_Duo_S_Camera) — Frigate / Home Assistant に接続できるカメラノード
 - [ar90n/ptp-server-milkv-duos](https://github.com/ar90n/ptp-server-milkv-duos) — PTP マスタークロックサーバー

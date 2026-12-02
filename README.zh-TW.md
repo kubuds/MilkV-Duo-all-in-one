@@ -453,7 +453,7 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - [xmdjy/milkv-car](https://github.com/xmdjy/milkv-car) — 基於 Duo 的智慧小車
 - [Arielfoever/milkv-duo-yolo11](https://github.com/Arielfoever/milkv-duo-yolo11) — YOLO11 部署
 - [Basicname/SG200x_GC2083_Yolov8_11](https://github.com/Basicname/SG200x_GC2083_Yolov8_11) — 單檔部署 YOLOv8/11 + GC2083
-- [chius-me/globi-v](https://github.com/chius-me/globi-v) — Duo S 上的視障輔助視覺系統
+- [chius-cc/globi-v](https://github.com/chius-cc/globi-v) — Duo S 上的視障輔助視覺系統
 - [f3jry/milkv-duo-xmrsigner](https://github.com/f3jry/milkv-duo-xmrsigner) — Monero 冷錢包移植到 Duo
 - [sdwood68/MilkV_Duo_S_Camera](https://github.com/sdwood68/MilkV_Duo_S_Camera) — 可接 Frigate / Home Assistant 的攝影機節點
 - [ar90n/ptp-server-milkv-duos](https://github.com/ar90n/ptp-server-milkv-duos) — PTP 主時鐘伺服器
