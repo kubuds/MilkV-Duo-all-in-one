@@ -453,7 +453,7 @@
 - [xmdjy/milkv-car](https://github.com/xmdjy/milkv-car) — умная машинка на базе Duo
 - [Arielfoever/milkv-duo-yolo11](https://github.com/Arielfoever/milkv-duo-yolo11) — развёртывание YOLO11
 - [Basicname/SG200x_GC2083_Yolov8_11](https://github.com/Basicname/SG200x_GC2083_Yolov8_11) — развёртывание YOLOv8/11 + GC2083 в одном файле
-- [chius-me/globi-v](https://github.com/chius-me/globi-v) — система компьютерного зрения для помощи слабовидящим на Duo S
+- [chius-cc/globi-v](https://github.com/chius-cc/globi-v) — система компьютерного зрения для помощи слабовидящим на Duo S
 - [f3jry/milkv-duo-xmrsigner](https://github.com/f3jry/milkv-duo-xmrsigner) — порт холодного кошелька Monero на Duo
 - [sdwood68/MilkV_Duo_S_Camera](https://github.com/sdwood68/MilkV_Duo_S_Camera) — узел камеры с поддержкой Frigate / Home Assistant
 - [ar90n/ptp-server-milkv-duos](https://github.com/ar90n/ptp-server-milkv-duos) — сервер точного времени PTP

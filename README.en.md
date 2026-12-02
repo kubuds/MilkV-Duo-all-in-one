@@ -453,7 +453,7 @@ Grouped by use. Star counts and last-commit dates are a snapshot from 2026-10-31
 - [xmdjy/milkv-car](https://github.com/xmdjy/milkv-car) — smart car based on the Duo
 - [Arielfoever/milkv-duo-yolo11](https://github.com/Arielfoever/milkv-duo-yolo11) — YOLO11 deployment
 - [Basicname/SG200x_GC2083_Yolov8_11](https://github.com/Basicname/SG200x_GC2083_Yolov8_11) — single-file YOLOv8/11 + GC2083 deployment
-- [chius-me/globi-v](https://github.com/chius-me/globi-v) — assistive vision system for the visually impaired on the Duo S
+- [chius-cc/globi-v](https://github.com/chius-cc/globi-v) — assistive vision system for the visually impaired on the Duo S
 - [f3jry/milkv-duo-xmrsigner](https://github.com/f3jry/milkv-duo-xmrsigner) — Monero cold wallet ported to the Duo
 - [sdwood68/MilkV_Duo_S_Camera](https://github.com/sdwood68/MilkV_Duo_S_Camera) — camera node that works with Frigate / Home Assistant
 - [ar90n/ptp-server-milkv-duos](https://github.com/ar90n/ptp-server-milkv-duos) — PTP grandmaster clock server
