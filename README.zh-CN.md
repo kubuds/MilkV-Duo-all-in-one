@@ -125,13 +125,13 @@ Duo S 那两个是**同一个商品的两个 SKU**（`id` 相同、`skuId` 不�
 
 - [Fedora 41 镜像站](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/Duo256M/images/latest/)
 - [Debian（Fishwaldo / sophgo-sg200x-debian）](https://github.com/Fishwaldo/sophgo-sg200x-debian/releases/tag/v1.4.0) —— 最新 v1.4.0（2024-06-01），新增 Duo S eMMC 支持
-- [Debian sid（scpcom / sophgo-sg200x-debian）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— 同时覆盖 Duo 256M 与 Duo S（SD 卡与 eMMC 镜像），当前 v1.9.28（2026-11-29），内核升到 6.12
+- [Debian sid（scpcom / sophgo-sg200x-debian）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— 同时覆盖 Duo 256M 与 Duo S（SD 卡与 eMMC 镜像），当前 v1.9.29（2026-12-04）：6.12 内核更新提交，新增 6.6 / 6.18 可选内核，Duo 256M、Duo S 与 LicheeRV Nano 三个板型启用 RISC-V V 扩展
 - [Ubuntu 22.04](https://github.com/ambraglow/milkv-duo-ubuntu) · [Arch Linux](https://community.milkv.io/t/debian-arch-linux-on-milkv-duo-256m-milkv-duo-256m-debian-arch-linux/1110) · [Alpine Linux](https://github.com/cwt/duo-buildroot-sdk/releases/tag/poc1)
 
 ### Duo S（SG2000）
 
 - [Fedora 41 镜像站](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/DuoS/images/latest/) —— 默认账号 `root` / 密码 `riscv`
-- [Debian（scpcom）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— `root`/`rv` 与 `debian`/`rv` 两套账号；当前 v1.9.28（2026-11-29）
+- [Debian（scpcom）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— `root`/`rv` 与 `debian`/`rv` 两套账号；当前 v1.9.29（2026-12-04）
 - [NuttX（lupyuen）](https://github.com/lupyuen/nuttx-sg2000/releases) —— 在 Duo S 上跑 NuttX 的现成镜像
 - [Armbian](https://www.armbian.com/milkv-duos-arm/) · [RISC-V 版](https://www.armbian.com/milkv-duos-riscv/) —— 2026-11-25 的 26.11.3 起从社区支持（CSC）升为官方 Standard：ARM 与 RISC-V 两套镜像，edge 内核 7.3.6，Ubuntu 26.04 / Debian 13 Minimal
 
@@ -470,6 +470,8 @@ Duo S 那两个是**同一个商品的两个 SKU**（`id` 相同、`skuId` 不�
 - [brolando1/auto-uav-milkv](https://github.com/brolando1/auto-uav-milkv) — 让 Crazyflie 2.x（AI-deck + ToF deck）自主穿门的整机方案：推理、飞行控制、撞机检测与在线再训练全部跑在 Duo S 上，PC 只负责桥接 Crazyradio、显示画面与转发按键。GAP8 的 JPEG 与 STM32 的 ToF 经 AI-deck 的 WiFi 送进 Duo S（板子是唯一的 WiFi 客户端），控制环 33 Hz 并带避障；撞机后自动把最近 90 帧环形缓冲落成数据集、微调分类器并热切换新权重，训练期间推理降到约 1 Hz。丢流、失键、PC 掉线各有分级 failsafe（悬停 0.3–1 s、降落 2–3 s，Crazyflie 自身看门狗约 500 ms 切电机）。板端用 scpcom 的 Debian 13 riscv64 镜像（5.10 厂商内核），torch / onnxruntime 只能走 apt（riscv64 无 pip wheel）· 0★
 - [aa-proxy/aa-proxy-rs](https://github.com/aa-proxy/aa-proxy-rs) — Android Auto 有线与无线转发代理（Rust），支持板卡列表含 Milk-V Duo S：在 Duo S 上走厂商 `cvi_mpi` 的硬件 H.264 编解码（`overlay_hw_accel = "cvi"`，需 `cvi_vc_driver` 模块与 `/usr/share/fw_vcodec` 固件），Buildroot 镜像已自带；硬件不可用时回落软件编解码 · 525★
 - [Laikulo/milkv-ups](https://github.com/Laikulo/milkv-ups) — 用 Buildroot 外置树给 Duo（CV1800B，SD 卡启动）做带 NUT 的镜像，把 UPS 监控放进最小系统：buildroot 2025.02 LTS 加容器化构建环境（ccache、独立 dl 目录、UID 映射），配置片段由 `confload` 合并 · 1★
+- [vooon/odin-os](https://github.com/vooon/odin-os) — 给 Odin 飞控做的 Buildroot 外置树：为 CV1800B / SG2002 板子构建引导链、内核、根文件系统与 USB A/B 分区更新；目前在 Milk-V Duo（CV1800B）上用自己的引导链启动、经 USB 自更新，摄像头到编码器的链路已跑通，小核固件尚未启动 · 0★
+- [hitsan/duo-lab](https://github.com/hitsan/duo-lab) — Duo（CV1800B，64 MB）上的两个实验：`vcamera` 把板子做成 USB UVC 摄像头，对着麦克风说话时画面里插画的嘴型跟着动；`sobel` 把图像边缘检测拆给 Linux 核与 RTOS 核分担；构建用 duo-examples 的工具链 · 0★
 
 **硬件与外壳**
 

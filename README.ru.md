@@ -125,13 +125,13 @@
 
 - [Зеркало Fedora 41](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/Duo256M/images/latest/)
 - [Debian (Fishwaldo / sophgo-sg200x-debian)](https://github.com/Fishwaldo/sophgo-sg200x-debian/releases/tag/v1.4.0) — последняя версия v1.4.0 (2024-06-01), добавлена поддержка eMMC у Duo S
-- [Debian sid (scpcom / sophgo-sg200x-debian)](https://github.com/scpcom/sophgo-sg200x-debian/releases) — покрывает и Duo 256M, и Duo S (образы для SD-карты и eMMC); текущая версия v1.9.28 (2026-11-29), ядро обновлено до 6.12
+- [Debian sid (scpcom / sophgo-sg200x-debian)](https://github.com/scpcom/sophgo-sg200x-debian/releases) — покрывает и Duo 256M, и Duo S (образы для SD-карты и eMMC); текущая версия v1.9.29 (2026-12-04): обновление ядра 6.12, добавлены варианты ядра 6.6 и 6.18, расширение RISC-V V включено на Duo 256M, Duo S и LicheeRV Nano
 - [Ubuntu 22.04](https://github.com/ambraglow/milkv-duo-ubuntu) · [Arch Linux](https://community.milkv.io/t/debian-arch-linux-on-milkv-duo-256m-milkv-duo-256m-debian-arch-linux/1110) · [Alpine Linux](https://github.com/cwt/duo-buildroot-sdk/releases/tag/poc1)
 
 ### Duo S (SG2000)
 
 - [Зеркало Fedora 41](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/DuoS/images/latest/) — учётная запись по умолчанию `root`, пароль `riscv`
-- [Debian (scpcom)](https://github.com/scpcom/sophgo-sg200x-debian/releases) — два набора учётных данных: `root`/`rv` и `debian`/`rv`; текущая версия v1.9.28 (2026-11-29)
+- [Debian (scpcom)](https://github.com/scpcom/sophgo-sg200x-debian/releases) — два набора учётных данных: `root`/`rv` и `debian`/`rv`; текущая версия v1.9.29 (2026-12-04)
 - [NuttX (lupyuen)](https://github.com/lupyuen/nuttx-sg2000/releases) — готовый образ с NuttX для Duo S
 - [Armbian](https://www.armbian.com/milkv-duos-arm/) · [версия для RISC-V](https://www.armbian.com/milkv-duos-riscv/) — с версии 26.11.3 от 2026-11-25 переведён из общественной поддержки (CSC) в официальный Standard: отдельные образы для ARM и RISC-V, ядро edge 7.3.6, Ubuntu 26.04 / Debian 13 Minimal
 
@@ -470,6 +470,8 @@
 - [brolando1/auto-uav-milkv](https://github.com/brolando1/auto-uav-milkv) — готовый комплект для автономного пролёта ворот на Crazyflie 2.x (AI-deck + ToF deck): вывод, управление полётом, обнаружение столкновений и дообучение выполняются на Duo S, а ПК только мостит Crazyradio, показывает картинку и передаёт нажатия клавиш. JPEG с GAP8 и кадры ToF с STM32 приходят на Duo S по WiFi AI-deck (плата — единственный клиент), контур управления 33 Гц с обходом препятствий; после столкновения последние 90 кадров кольцевого буфера сохраняются как датасет, классификатор дообучается, новые веса подменяются на ходу, а вывод во время обучения падает до ~1 Гц. Обрыв потока, пропажа нажатий и падение ПК имеют отдельные failsafe-сценарии (зависание через 0,3–1 с, посадка через 2–3 с, собственный сторожевой таймер Crazyflie снимает моторы примерно за 500 мс). На плате используется образ Debian 13 riscv64 от scpcom (вендорное ядро 5.10), torch / onnxruntime ставятся только из apt — pip-колёс для riscv64 нет · 0★
 - [aa-proxy/aa-proxy-rs](https://github.com/aa-proxy/aa-proxy-rs) — проводной и беспроводной прокси Android Auto на Rust, в списке поддерживаемых плат — Milk-V Duo S: на Duo S используется аппаратный кодек H.264 из вендорской `cvi_mpi` (`overlay_hw_accel = "cvi"`, нужны модули `cvi_vc_driver` и прошивка в `/usr/share/fw_vcodec`), которые уже входят в образ Buildroot; при недоступности аппаратного кодека включается программный · 525★
 - [Laikulo/milkv-ups](https://github.com/Laikulo/milkv-ups) — внешнее дерево Buildroot, собирающее образ с NUT для Duo (CV1800B, загрузка с SD-карты), — мониторинг UPS в минимальной системе: buildroot 2025.02 LTS и контейнерное окружение сборки (ccache, отдельный каталог dl, отображение UID), фрагменты конфигурации объединяются через `confload` · 1★
+- [vooon/odin-os](https://github.com/vooon/odin-os) — внешнее дерево Buildroot для полётного контроллера Odin: собирает загрузочную цепочку, ядро, корневую файловую систему и систему обновления через USB с A/B-слотами для плат CV1800B / SG2002; сейчас загружается на Milk-V Duo (CV1800B) собственной загрузочной цепочкой, обновляется по USB, путь от камеры до энкодера работает, прошивка малого ядра ещё не запущена · 0★
+- [hitsan/duo-lab](https://github.com/hitsan/duo-lab) — два эксперимента на Duo (CV1800B, 64 МБ): `vcamera` превращает плату в USB UVC-камеру (говорите в микрофон — нарисованный рот двигается), `sobel` делит обнаружение краёв изображения между ядром Linux и ядром RTOS; сборка через инструментарий duo-examples · 0★
 
 **Аппаратная часть и корпуса**
 

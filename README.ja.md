@@ -125,13 +125,13 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 
 - [Fedora 41 ミラーサイト](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/Duo256M/images/latest/)
 - [Debian（Fishwaldo / sophgo-sg200x-debian）](https://github.com/Fishwaldo/sophgo-sg200x-debian/releases/tag/v1.4.0) —— 最新 v1.4.0（2024-06-01）、Duo S の eMMC 対応を追加
-- [Debian sid（scpcom / sophgo-sg200x-debian）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— Duo 256M と Duo S の両方をカバー（SD カードと eMMC のイメージ）、現在 v1.9.28（2026-11-29）、カーネルを 6.12 に更新
+- [Debian sid（scpcom / sophgo-sg200x-debian）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— Duo 256M と Duo S の両方をカバー（SD カードと eMMC のイメージ）、現在 v1.9.29（2026-12-04）：6.12 カーネルを更新し、6.6 / 6.18 カーネルの選択肢を追加、Duo 256M・Duo S・LicheeRV Nano の 3 ボードで RISC-V V 拡張を有効化
 - [Ubuntu 22.04](https://github.com/ambraglow/milkv-duo-ubuntu) · [Arch Linux](https://community.milkv.io/t/debian-arch-linux-on-milkv-duo-256m-milkv-duo-256m-debian-arch-linux/1110) · [Alpine Linux](https://github.com/cwt/duo-buildroot-sdk/releases/tag/poc1)
 
 ### Duo S（SG2000）
 
 - [Fedora 41 ミラーサイト](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/DuoS/images/latest/) —— デフォルトのアカウントは `root`、パスワードは `riscv`
-- [Debian（scpcom）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— `root`/`rv` と `debian`/`rv` の 2 組のアカウント、現在 v1.9.28（2026-11-29）
+- [Debian（scpcom）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— `root`/`rv` と `debian`/`rv` の 2 組のアカウント、現在 v1.9.29（2026-12-04）
 - [NuttX（lupyuen）](https://github.com/lupyuen/nuttx-sg2000/releases) —— Duo S で NuttX を動かす既成イメージ
 - [Armbian](https://www.armbian.com/milkv-duos-arm/) · [RISC-V 版](https://www.armbian.com/milkv-duos-riscv/) —— 2026-11-25 の 26.11.3 でコミュニティ支援（CSC）から公式 Standard に昇格：ARM 版と RISC-V 版の 2 種類のイメージ、edge カーネル 7.3.6、Ubuntu 26.04 / Debian 13 Minimal
 
@@ -470,6 +470,8 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 - [brolando1/auto-uav-milkv](https://github.com/brolando1/auto-uav-milkv) — Crazyflie 2.x（AI-deck + ToF deck）で自律的にゲートをくぐる一式：推論、飛行制御、衝突検知、オンライン再学習のすべてを Duo S 上で動かし、PC は Crazyradio のブリッジと映像表示、キー転送だけを担当する。GAP8 の JPEG と STM32 の ToF は AI-deck の WiFi 経由で Duo S に届き（ボードが唯一のクライアント）、制御ループは 33 Hz で障害物回避も入る。衝突すると直近 90 フレームのリングバッファをデータセットとして書き出し、分類器を微調整して新しい重みをホットスワップ、学習中は推論を約 1 Hz に落とす。ストリーム途絶・キー入力途絶・PC 停止にはそれぞれ段階的なフェイルセーフがあり（0.3–1 秒でホバリング、2–3 秒で着陸、Crazyflie 自身のウォッチドッグは約 500 ms でモーターを停止）。ボード側は scpcom の Debian 13 riscv64 イメージ（ベンダー 5.10 カーネル）で、torch / onnxruntime は apt から入れるしかない（riscv64 向け pip wheel が無い）· 0★
 - [aa-proxy/aa-proxy-rs](https://github.com/aa-proxy/aa-proxy-rs) — Android Auto の有線・無線プロキシ（Rust）。対応ボード一覧に Milk-V Duo S を含む：Duo S ではベンダーの `cvi_mpi` によるハードウェア H.264 コーデックを使う（`overlay_hw_accel = "cvi"`、`cvi_vc_driver` モジュールと `/usr/share/fw_vcodec` のファームウェアが必要）。Buildroot イメージには同梱済み。ハードウェアが使えない場合はソフトウェアエンコードに戻る · 525★
 - [Laikulo/milkv-ups](https://github.com/Laikulo/milkv-ups) — Buildroot の外部ツリーで Duo（CV1800B、SD カード起動）向けの NUT 入りイメージを構築し、UPS 監視を最小構成に載せる：buildroot 2025.02 LTS とコンテナ化したビルド環境（ccache、独立した dl ディレクトリ、UID マッピング）を使い、設定スニペットは `confload` でマージ · 1★
+- [vooon/odin-os](https://github.com/vooon/odin-os) — Odin フライトコントローラ向けの Buildroot 外部ツリー：CV1800B / SG2002 ボードのブートチェーン、カーネル、ルートファイルシステム、USB A/B スロット更新を構築。現在は Milk-V Duo（CV1800B）で独自のブートチェーンから起動し、USB 経由で自己更新、カメラからエンコーダーまでの経路も動作、小コアのファームウェアは未着手 · 0★
+- [hitsan/duo-lab](https://github.com/hitsan/duo-lab) — Duo（CV1800B、64 MB）での実験 2 本：`vcamera` はボードを USB UVC カメラにする（マイクに向かって話すとイラストの口が動く）、`sobel` は画像のエッジ検出を Linux コアと RTOS コアで分担する。ビルドは duo-examples のツールチェーンを使用 · 0★
 
 **ハードウェアとケース**
 

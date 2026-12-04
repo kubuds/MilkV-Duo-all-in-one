@@ -125,13 +125,13 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 
 - [Fedora 41 映像站](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/Duo256M/images/latest/)
 - [Debian（Fishwaldo / sophgo-sg200x-debian）](https://github.com/Fishwaldo/sophgo-sg200x-debian/releases/tag/v1.4.0) —— 最新 v1.4.0（2024-06-01），新增 Duo S eMMC 支援
-- [Debian sid（scpcom / sophgo-sg200x-debian）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— 同時涵蓋 Duo 256M 與 Duo S（SD 卡與 eMMC 映像檔），目前 v1.9.28（2026-11-29），核心升到 6.12
+- [Debian sid（scpcom / sophgo-sg200x-debian）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— 同時涵蓋 Duo 256M 與 Duo S（SD 卡與 eMMC 映像檔），目前 v1.9.29（2026-12-04）：6.12 核心更新提交，新增 6.6 / 6.18 可選核心，Duo 256M、Duo S 與 LicheeRV Nano 三個板型啟用 RISC-V V 擴充
 - [Ubuntu 22.04](https://github.com/ambraglow/milkv-duo-ubuntu) · [Arch Linux](https://community.milkv.io/t/debian-arch-linux-on-milkv-duo-256m-milkv-duo-256m-debian-arch-linux/1110) · [Alpine Linux](https://github.com/cwt/duo-buildroot-sdk/releases/tag/poc1)
 
 ### Duo S（SG2000）
 
 - [Fedora 41 映像站](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/DuoS/images/latest/) —— 預設帳號 `root` / 密碼 `riscv`
-- [Debian（scpcom）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— `root`/`rv` 與 `debian`/`rv` 兩套帳號；目前 v1.9.28（2026-11-29）
+- [Debian（scpcom）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— `root`/`rv` 與 `debian`/`rv` 兩套帳號；目前 v1.9.29（2026-12-04）
 - [NuttX（lupyuen）](https://github.com/lupyuen/nuttx-sg2000/releases) —— 在 Duo S 上跑 NuttX 的現成映像檔
 - [Armbian](https://www.armbian.com/milkv-duos-arm/) · [RISC-V 版](https://www.armbian.com/milkv-duos-riscv/) —— 2026-11-25 的 26.11.3 起從社群支援（CSC）升為官方 Standard：ARM 與 RISC-V 兩套映像檔，edge 核心 7.3.6，Ubuntu 26.04 / Debian 13 Minimal
 
@@ -470,6 +470,8 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - [brolando1/auto-uav-milkv](https://github.com/brolando1/auto-uav-milkv) — 讓 Crazyflie 2.x（AI-deck + ToF deck）自主穿門的整機方案：推理、飛行控制、撞機偵測與線上再訓練全部跑在 Duo S 上，PC 只負責橋接 Crazyradio、顯示畫面與轉發按鍵。GAP8 的 JPEG 與 STM32 的 ToF 經 AI-deck 的 WiFi 送進 Duo S（板子是唯一的 WiFi 客戶端），控制環 33 Hz 並帶避障；撞機後自動把最近 90 幀環形緩衝落成資料集、微調分類器並熱切換新權重，訓練期間推理降到約 1 Hz。丟流、失鍵、PC 掉線各有分級 failsafe（懸停 0.3–1 s、降落 2–3 s，Crazyflie 自身看門狗約 500 ms 切馬達）。板端用 scpcom 的 Debian 13 riscv64 映像（5.10 廠商核心），torch / onnxruntime 只能走 apt（riscv64 無 pip wheel）· 0★
 - [aa-proxy/aa-proxy-rs](https://github.com/aa-proxy/aa-proxy-rs) — Android Auto 有線與無線轉發代理（Rust），支援板卡清單含 Milk-V Duo S：在 Duo S 上走廠商 `cvi_mpi` 的硬體 H.264 編解碼（`overlay_hw_accel = "cvi"`，需 `cvi_vc_driver` 模組與 `/usr/share/fw_vcodec` 韌體），Buildroot 映像已自帶；硬體不可用時回落軟體編解碼 · 525★
 - [Laikulo/milkv-ups](https://github.com/Laikulo/milkv-ups) — 用 Buildroot 外置樹給 Duo（CV1800B，SD 卡啟動）做帶 NUT 的映像，把 UPS 監控放進最小系統：buildroot 2025.02 LTS 加容器化建置環境（ccache、獨立 dl 目錄、UID 對映），設定片段由 `confload` 合併 · 1★
+- [vooon/odin-os](https://github.com/vooon/odin-os) — 為 Odin 飛控打造的 Buildroot 外置樹：替 CV1800B / SG2002 板子建置引導鏈、核心、根檔案系統與 USB A/B 分區更新；目前在 Milk-V Duo（CV1800B）上以自家引導鏈開機、經 USB 自我更新，相機到編碼器的鏈路已跑通，小核韌體尚未啟動 · 0★
+- [hitsan/duo-lab](https://github.com/hitsan/duo-lab) — Duo（CV1800B，64 MB）上的兩個實驗：`vcamera` 把板子做成 USB UVC 攝影機，對著麥克風說話時畫面裡插畫的嘴型跟著動；`sobel` 把影像邊緣偵測拆給 Linux 核與 RTOS 核分擔；建置用 duo-examples 的工具鏈 · 0★
 
 **硬體與外殼**
 
