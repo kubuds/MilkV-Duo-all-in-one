@@ -125,13 +125,13 @@ Die offizielle Download-Seite enthält eine [Tabelle der Drittanbieter-Images](h
 
 - [Fedora-41-Mirror](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/Duo256M/images/latest/)
 - [Debian (Fishwaldo / sophgo-sg200x-debian)](https://github.com/Fishwaldo/sophgo-sg200x-debian/releases/tag/v1.4.0) – neueste Version v1.4.0 (2024-06-01), bringt eMMC-Unterstützung für den Duo S
-- [Debian sid (scpcom / sophgo-sg200x-debian)](https://github.com/scpcom/sophgo-sg200x-debian/releases) – deckt Duo 256M und Duo S ab (SD-Karten- und eMMC-Images); aktuell v1.9.28 (2026-11-29), Kernel auf 6.12 aktualisiert
+- [Debian sid (scpcom / sophgo-sg200x-debian)](https://github.com/scpcom/sophgo-sg200x-debian/releases) – deckt Duo 256M und Duo S ab (SD-Karten- und eMMC-Images); aktuell v1.9.29 (2026-12-04): Kernel 6.12 aktualisiert, Kernel-Optionen 6.6 und 6.18 hinzugefügt, RISC-V-V-Erweiterung auf Duo 256M, Duo S und LicheeRV Nano aktiviert
 - [Ubuntu 22.04](https://github.com/ambraglow/milkv-duo-ubuntu) · [Arch Linux](https://community.milkv.io/t/debian-arch-linux-on-milkv-duo-256m-milkv-duo-256m-debian-arch-linux/1110) · [Alpine Linux](https://github.com/cwt/duo-buildroot-sdk/releases/tag/poc1)
 
 ### Duo S (SG2000)
 
 - [Fedora-41-Mirror](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/DuoS/images/latest/) – Standardkonto `root` / Passwort `riscv`
-- [Debian (scpcom)](https://github.com/scpcom/sophgo-sg200x-debian/releases) – zwei Kontosätze: `root`/`rv` und `debian`/`rv`; aktuell v1.9.28 (2026-11-29)
+- [Debian (scpcom)](https://github.com/scpcom/sophgo-sg200x-debian/releases) – zwei Kontosätze: `root`/`rv` und `debian`/`rv`; aktuell v1.9.29 (2026-12-04)
 - [NuttX (lupyuen)](https://github.com/lupyuen/nuttx-sg2000/releases) – fertiges Image, um NuttX auf dem Duo S zu betreiben
 - [Armbian](https://www.armbian.com/milkv-duos-arm/) · [RISC-V-Version](https://www.armbian.com/milkv-duos-riscv/) – mit 26.11.3 vom 2026-11-25 vom Community-Support (CSC) auf offiziellen Standard-Support gehoben: getrennte Images für ARM und RISC-V, Edge-Kernel 7.3.6, Ubuntu 26.04 / Debian 13 Minimal
 
@@ -470,6 +470,8 @@ Nach Einsatzzweck gegliedert. Star-Zahlen und Datum des letzten Commits sind ein
 - [brolando1/auto-uav-milkv](https://github.com/brolando1/auto-uav-milkv) — komplettes Setup für autonomen Torflug mit einer Crazyflie 2.x (AI-deck + ToF deck): Inferenz, Flugregelung, Crash-Erkennung und Nachtraining laufen vollständig auf dem Duo S, der PC übernimmt nur die Crazyradio-Brücke, die Anzeige und die Tastenweitergabe. JPEG vom GAP8 und ToF-Frames vom STM32 erreichen den Duo S über das WiFi des AI-deck (die Platine ist der einzige Client), die Regelschleife läuft mit 33 Hz inklusive Hindernisvermeidung; nach einem Crash werden die letzten 90 Frames des Ringpuffers als Datensatz gesichert, der Klassifikator nachtrainiert und die neuen Gewichte im Betrieb getauscht, wobei die Inferenz während des Trainings auf etwa 1 Hz fällt. Abreißender Datenstrom, ausbleibende Tasten und ein toter PC haben jeweils eigene Failsafes (Schweben nach 0,3–1 s, Landen nach 2–3 s, der Watchdog der Crazyflie selbst stoppt die Motoren in rund 500 ms). Auf der Platine läuft scpcoms Debian-13-riscv64-Image (Vendor-Kernel 5.10); torch / onnxruntime kommen nur über apt, da es keine pip-Wheels für riscv64 gibt · 0★
 - [aa-proxy/aa-proxy-rs](https://github.com/aa-proxy/aa-proxy-rs) — kabelgebundener und drahtloser Android-Auto-Proxy in Rust, die Liste der unterstützten Platinen enthält das Milk-V Duo S: auf dem Duo S wird der Hardware-H.264-Codec des Herstellers über `cvi_mpi` genutzt (`overlay_hw_accel = "cvi"`, benötigt die Module `cvi_vc_driver` und die Firmware unter `/usr/share/fw_vcodec`), die im Buildroot-Image bereits enthalten sind; ohne Hardware fällt er auf Software-Encoding zurück · 525★
 - [Laikulo/milkv-ups](https://github.com/Laikulo/milkv-ups) — externer Buildroot-Baum, der ein Image mit NUT für das Duo (CV1800B, Start von SD-Karte) baut und UPS-Überwachung in ein Minimalsystem bringt: buildroot 2025.02 LTS plus containerisierte Build-Umgebung (ccache, eigenes dl-Verzeichnis, UID-Mapping), Konfigurationsschnipsel werden über `confload` zusammengeführt · 1★
+- [vooon/odin-os](https://github.com/vooon/odin-os) – externer Buildroot-Baum für den Odin-Flugcontroller: baut Boot-Kette, Kernel, Root-Dateisystem und USB-A/B-Update-System für CV1800B-/SG2002-Boards; läuft derzeit auf dem Milk-V Duo (CV1800B) mit eigener Boot-Kette, aktualisiert sich über USB, der Pfad von Kamera zu Encoder funktioniert, die Firmware des kleinen Kerns ist noch nicht gestartet · 0★
+- [hitsan/duo-lab](https://github.com/hitsan/duo-lab) – zwei Experimente auf dem Duo (CV1800B, 64 MB): `vcamera` macht das Board zu einer USB-UVC-Kamera (in das Mikrofon sprechen, der gezeichnete Mund bewegt sich), `sobel` verteilt die Bildkantenerkennung auf Linux-Kern und RTOS-Kern; gebaut mit der duo-examples-Toolchain · 0★
 
 **Hardware und Gehäuse**
 
