@@ -370,6 +370,7 @@ Duo S 那两个是**同一个商品的两个 SKU**（`id` 相同、`skuId` 不�
 - [riscv-rtthread-programming-manual](https://github.com/flyingcys/riscv-rtthread-programming-manual) — 《RISC-V 编程指南：基于 RT-Thread 与 Milk-V Duo》配套代码 · 10★
 - [MilkV-Duo-Resources](https://github.com/robtech21/MilkV-Duo-Resources) — 资源合集
 - [johandevlabs/milk-v-duo-s-notes](https://github.com/johandevlabs/milk-v-duo-s-notes) — Duo S 折腾笔记 · 5★
+- [GreyFoox/milkv-duos-notes](https://github.com/GreyFoox/milkv-duos-notes) — Duo S 串口排障笔记：反灌电导致 `E:Mount SD failed (13)`、TXD/RXD 丝印「信号侧／目标侧」两种标注习惯造成的歧义、boot ROM 错误码对照，每条结论都写明是怎么验出来的 · 0★
 - [Mirrorium227/MilkvDuo_Basic](https://github.com/Mirrorium227/MilkvDuo_Basic) — CV1800B 排障与例程
 - [imagineeeinc/things-on-milkv-duo](https://github.com/imagineeeinc/things-on-milkv-duo) — 用 Nim 玩 Duo
 - [NatTuck/sg2000-hints](https://github.com/NatTuck/sg2000-hints) — 面向 SG2000（Milk-V Duo S）的教学笔记与课件：从烧 Fishwaldo 镜像、在第二个核上跑 Arduino，到 GPIO / I2C / TPU / NPU / FreeRTOS、物理内存与功耗，另附 Oz64 移植笔记 · 1★
