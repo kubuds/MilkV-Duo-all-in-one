@@ -370,6 +370,7 @@ Clasificados por uso. El número de estrellas y la fecha del último commit son 
 - [riscv-rtthread-programming-manual](https://github.com/flyingcys/riscv-rtthread-programming-manual) — código de acompañamiento de «RISC-V 编程指南：基于 RT-Thread 与 Milk-V Duo» · 10★
 - [MilkV-Duo-Resources](https://github.com/robtech21/MilkV-Duo-Resources) — recopilación de recursos
 - [johandevlabs/milk-v-duo-s-notes](https://github.com/johandevlabs/milk-v-duo-s-notes) — notas de experimentos con el Duo S · 5★
+- [GreyFoox/milkv-duos-notes](https://github.com/GreyFoox/milkv-duos-notes) — notas de diagnóstico del UART en el Duo S: la alimentación inversa que provoca `E:Mount SD failed (13)`, la ambigüedad de la serigrafía TXD/RXD («lado de señal» / «lado de destino») y una tabla de códigos de error del boot ROM; cada conclusión indica cómo se verificó · 0★
 - [Mirrorium227/MilkvDuo_Basic](https://github.com/Mirrorium227/MilkvDuo_Basic) — resolución de problemas y ejemplos para el CV1800B
 - [imagineeeinc/things-on-milkv-duo](https://github.com/imagineeeinc/things-on-milkv-duo) — usar Nim en el Duo
 - [NatTuck/sg2000-hints](https://github.com/NatTuck/sg2000-hints) — apuntes y diapositivas de clase sobre el SG2000 (Milk-V Duo S): desde grabar la imagen de Fishwaldo y ejecutar Arduino en el segundo núcleo hasta GPIO / I2C / TPU / NPU / FreeRTOS, memoria física y consumo, con notas sobre el port al Oz64 · 1★

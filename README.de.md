@@ -370,6 +370,7 @@ Nach Einsatzzweck gegliedert. Star-Zahlen und Datum des letzten Commits sind ein
 - [riscv-rtthread-programming-manual](https://github.com/flyingcys/riscv-rtthread-programming-manual) — Begleitcode zu „RISC-V-Programmierhandbuch: mit RT-Thread und Milk-V Duo“ · 10★
 - [MilkV-Duo-Resources](https://github.com/robtech21/MilkV-Duo-Resources) — Ressourcensammlung
 - [johandevlabs/milk-v-duo-s-notes](https://github.com/johandevlabs/milk-v-duo-s-notes) — Notizen zum Herumexperimentieren mit dem Duo S · 5★
+- [GreyFoox/milkv-duos-notes](https://github.com/GreyFoox/milkv-duos-notes) — Notizen zur UART-Fehlersuche am Duo S: Rückspeisung als Ursache von `E:Mount SD failed (13)`, die Mehrdeutigkeit der TXD/RXD-Beschriftung („Signalseite“ / „Zielseite“) und eine Tabelle der Boot-ROM-Fehlercodes; zu jeder Schlussfolgerung steht, wie sie überprüft wurde · 0★
 - [Mirrorium227/MilkvDuo_Basic](https://github.com/Mirrorium227/MilkvDuo_Basic) — Fehlersuche und Beispiele für den CV1800B
 - [imagineeeinc/things-on-milkv-duo](https://github.com/imagineeeinc/things-on-milkv-duo) — mit Nim auf dem Duo experimentieren
 - [NatTuck/sg2000-hints](https://github.com/NatTuck/sg2000-hints) — Lehrnotizen und Folien zum SG2000 (Milk-V Duo S): vom Schreiben des Fishwaldo-Images und Arduino auf dem zweiten Kern bis zu GPIO / I2C / TPU / NPU / FreeRTOS, physischem Speicher und Leistungsaufnahme, dazu Notizen zum Port auf das Oz64 · 1★

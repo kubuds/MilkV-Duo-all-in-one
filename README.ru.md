@@ -370,6 +370,7 @@
 - [riscv-rtthread-programming-manual](https://github.com/flyingcys/riscv-rtthread-programming-manual) — сопроводительный код к книге 《RISC-V 编程指南：基于 RT-Thread 与 Milk-V Duo》 · 10★
 - [MilkV-Duo-Resources](https://github.com/robtech21/MilkV-Duo-Resources) — подборка ресурсов
 - [johandevlabs/milk-v-duo-s-notes](https://github.com/johandevlabs/milk-v-duo-s-notes) — заметки об экспериментах с Duo S · 5★
+- [GreyFoox/milkv-duos-notes](https://github.com/GreyFoox/milkv-duos-notes) — заметки по отладке UART на Duo S: обратная подача питания, из-за которой появляется `E:Mount SD failed (13)`, неоднозначность шелкографии TXD/RXD («сторона сигнала» / «сторона цели») и таблица кодов ошибок boot ROM; для каждого вывода указано, как он проверен · 0★
 - [Mirrorium227/MilkvDuo_Basic](https://github.com/Mirrorium227/MilkvDuo_Basic) — диагностика неполадок и примеры для CV1800B
 - [imagineeeinc/things-on-milkv-duo](https://github.com/imagineeeinc/things-on-milkv-duo) — Duo на Nim
 - [NatTuck/sg2000-hints](https://github.com/NatTuck/sg2000-hints) — учебные заметки и слайды по SG2000 (Milk-V Duo S): от записи образа Fishwaldo и запуска Arduino на втором ядре до GPIO / I2C / TPU / NPU / FreeRTOS, физической памяти и энергопотребления, плюс заметки о переносе на Oz64 · 1★

@@ -370,6 +370,7 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 - [riscv-rtthread-programming-manual](https://github.com/flyingcys/riscv-rtthread-programming-manual) — 『RISC-V 编程指南：基于 RT-Thread 与 Milk-V Duo』のサンプルコード · 10★
 - [MilkV-Duo-Resources](https://github.com/robtech21/MilkV-Duo-Resources) — リソース集
 - [johandevlabs/milkv-duo-s-notes](https://github.com/johandevlabs/milk-v-duo-s-notes) — Duo S の試行錯誤メモ · 5★
+- [GreyFoox/milkv-duos-notes](https://github.com/GreyFoox/milkv-duos-notes) — Duo S の UART トラブルシューティング記録：逆流電で `E:Mount SD failed (13)` になる件、TXD/RXD シルク印刷の「信号側／ターゲット側」という 2 通りの表記による曖昧さ、boot ROM のエラーコード対照表。各結論には検証方法を明記 · 0★
 - [Mirrorium227/MilkvDuo_Basic](https://github.com/Mirrorium227/MilkvDuo_Basic) — CV1800B のトラブルシューティングとサンプル
 - [imagineeeinc/things-on-milkv-duo](https://github.com/imagineeeinc/things-on-milkv-duo) — Nim で Duo を動かす
 - [NatTuck/sg2000-hints](https://github.com/NatTuck/sg2000-hints) — SG2000（Milk-V Duo S）向けの講義ノートとスライド：Fishwaldo イメージの書き込みと 2 コア目での Arduino 実行から、GPIO / I2C / TPU / NPU / FreeRTOS、物理メモリと消費電力まで。Oz64 への移植ノートも付属 · 1★
