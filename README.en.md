@@ -125,13 +125,13 @@ The official download page has a [third-party image table](https://milkv.io/docs
 
 - [Fedora 41 image mirror](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/Duo256M/images/latest/)
 - [Debian (Fishwaldo / sophgo-sg200x-debian)](https://github.com/Fishwaldo/sophgo-sg200x-debian/releases/tag/v1.4.0) — latest v1.4.0 (2024-06-01), which adds eMMC support for the Duo S
-- [Debian sid (scpcom / sophgo-sg200x-debian)](https://github.com/scpcom/sophgo-sg200x-debian/releases) — covers the Duo 256M as well as the Duo S (SD-card and eMMC images); current v1.9.29 (2026-12-04): 6.12 kernel updated, 6.6 and 6.18 kernel options added, RISC-V V extension enabled on the Duo 256M, Duo S and LicheeRV Nano
+- [Debian sid (scpcom / sophgo-sg200x-debian)](https://github.com/scpcom/sophgo-sg200x-debian/releases) — covers the Duo 256M as well as the Duo S (SD-card and eMMC images); current v1.9.30 (2026-12-04): on top of v1.9.29 (6.12 kernel updated, 6.6 and 6.18 kernel options added, RISC-V V extension enabled on the Duo 256M, Duo S and LicheeRV Nano) it bumps the 5.10 kernel git ref to a5ca71a; nothing else changed
 - [Ubuntu 22.04](https://github.com/ambraglow/milkv-duo-ubuntu) · [Arch Linux](https://community.milkv.io/t/debian-arch-linux-on-milkv-duo-256m-milkv-duo-256m-debian-arch-linux/1110) · [Alpine Linux](https://github.com/cwt/duo-buildroot-sdk/releases/tag/poc1)
 
 ### Duo S (SG2000)
 
 - [Fedora 41 image mirror](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/DuoS/images/latest/) — default account `root` / password `riscv`
-- [Debian (scpcom)](https://github.com/scpcom/sophgo-sg200x-debian/releases) — two account sets, `root`/`rv` and `debian`/`rv`; current v1.9.29 (2026-12-04)
+- [Debian (scpcom)](https://github.com/scpcom/sophgo-sg200x-debian/releases) — two account sets, `root`/`rv` and `debian`/`rv`; current v1.9.30 (2026-12-04)
 - [NuttX (lupyuen)](https://github.com/lupyuen/nuttx-sg2000/releases) — ready-made images for running NuttX on the Duo S
 - [Armbian](https://www.armbian.com/milkv-duos-arm/) · [RISC-V version](https://www.armbian.com/milkv-duos-riscv/) — promoted from community (CSC) to official Standard support in 26.11.3 on 2026-11-25: separate ARM and RISC-V images on the edge 7.3.6 kernel, Ubuntu 26.04 / Debian 13 Minimal
 
