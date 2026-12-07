@@ -473,6 +473,7 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 - [Laikulo/milkv-ups](https://github.com/Laikulo/milkv-ups) — Buildroot の外部ツリーで Duo（CV1800B、SD カード起動）向けの NUT 入りイメージを構築し、UPS 監視を最小構成に載せる：buildroot 2025.02 LTS とコンテナ化したビルド環境（ccache、独立した dl ディレクトリ、UID マッピング）を使い、設定スニペットは `confload` でマージ · 1★
 - [vooon/odin-os](https://github.com/vooon/odin-os) — Odin フライトコントローラ向けの Buildroot 外部ツリー：CV1800B / SG2002 ボードのブートチェーン、カーネル、ルートファイルシステム、USB A/B スロット更新を構築。現在は Milk-V Duo（CV1800B）で独自のブートチェーンから起動し、USB 経由で自己更新、カメラからエンコーダーまでの経路も動作、小コアのファームウェアは未着手 · 0★
 - [hitsan/duo-lab](https://github.com/hitsan/duo-lab) — Duo（CV1800B、64 MB）での実験 2 本：`vcamera` はボードを USB UVC カメラにする（マイクに向かって話すとイラストの口が動く）、`sobel` は画像のエッジ検出を Linux コアと RTOS コアで分担する。ビルドは duo-examples のツールチェーンを使用 · 0★
+- [xuyifeng77/dianzi-shixun-digital-twin](https://github.com/xuyifeng77/dianzi-shixun-digital-twin) — 電子実習の課程プロジェクト「四目エッジ」：Duo 256M（SG2002、256 MB、最大 4 台まで拡張可）2 台をエッジ視覚ノード、Arduino UNO をハードリアルタイム層として、「推論をエッジに置くか中央に置くか」の 2 アーキテクチャを比較。Duo 側では TDL の顔検出（`scrfd_768_432_int8_1x.cvimodel`）を実行し、ブリッジスクリプト `duo_bridge` v1.5.2 が JSON schema に従って HTTP で結果を PC ダッシュボードへ送信。29 項目のオフライン単体テストと証拠ライブラリ付き · 0★
 
 **ハードウェアとケース**
 

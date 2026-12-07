@@ -473,6 +473,7 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - [Laikulo/milkv-ups](https://github.com/Laikulo/milkv-ups) — 用 Buildroot 外置樹給 Duo（CV1800B，SD 卡啟動）做帶 NUT 的映像，把 UPS 監控放進最小系統：buildroot 2025.02 LTS 加容器化建置環境（ccache、獨立 dl 目錄、UID 對映），設定片段由 `confload` 合併 · 1★
 - [vooon/odin-os](https://github.com/vooon/odin-os) — 為 Odin 飛控打造的 Buildroot 外置樹：替 CV1800B / SG2002 板子建置引導鏈、核心、根檔案系統與 USB A/B 分區更新；目前在 Milk-V Duo（CV1800B）上以自家引導鏈開機、經 USB 自我更新，相機到編碼器的鏈路已跑通，小核韌體尚未啟動 · 0★
 - [hitsan/duo-lab](https://github.com/hitsan/duo-lab) — Duo（CV1800B，64 MB）上的兩個實驗：`vcamera` 把板子做成 USB UVC 攝影機，對著麥克風說話時畫面裡插畫的嘴型跟著動；`sobel` 把影像邊緣偵測拆給 Linux 核與 RTOS 核分擔；建置用 duo-examples 的工具鏈 · 0★
+- [xuyifeng77/dianzi-shixun-digital-twin](https://github.com/xuyifeng77/dianzi-shixun-digital-twin) — 電子實訓課程專案「四目邊緣」：2 塊 Duo 256M（SG2002，256 MB，可擴到 4 塊）作邊緣視覺節點、Arduino UNO 作硬即時執行層，比較「推理放邊緣還是中心」兩種架構；Duo 側跑 TDL 人臉偵測（`scrfd_768_432_int8_1x.cvimodel`），橋接腳本 `duo_bridge` v1.5.2 按 JSON schema 經 HTTP 把結果送 PC 看板，帶 29 項離線單測與證據庫 · 0★
 
 **硬體與外殼**
 
