@@ -420,6 +420,8 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - [DivByDiamond/OnyxOS](https://github.com/DivByDiamond/OnyxOS) — 以 Rust 撰寫的 RISC-V 單體內核（整機約 272 KB，含 C++ 引導器與自舉 C 編譯器），內核帶 SG2000 平台驅動，目標板包括 Duo S · 0★
 - [iceice666/slime_os](https://github.com/iceice666/slime_os) — 跑在 upstream seL4 上的 Rust `no_std` 使用者空間系統；`riscv64-sel4-milkv-duo` 目標帶 cv1800b-duo 的 seL4 設定、把載荷封裝成 Duo 可啟動 FIT 的腳本，以及 S 模式實機啟動日誌，其餘驗證以 QEMU aarch64 為主 · 3★
 - [allegro0132/vibeos](https://github.com/allegro0132/vibeos) — 以 Rust 寫的 capability-secure 單一位址空間核心，目標板含 Milk-V Duo（CV1800B）：固定記憶體佈局、Sv39、UART0/PLIC、25 MHz 時基、原生 microSD/DWMAC 與 DWC2 USB host（HID、CDC-ECM），按官方 Buildroot SDK 打包 FIT/SD 映像；2026-08-11 在 CV1800B 實機通過基礎驗收（自檢 388 項全過、USB 網卡 DHCP 加 8 條 TCP、SSH 11 項）；只支援單核 C906B，C906L 與 SMP 未支援，尚未發映像，屬在做不等可用 · 1★
+- [Czzqq/ziggurat](https://github.com/Czzqq/ziggurat) — ZigguratOS：以 Zig 寫核心、Rust `no_std` 寫使用者空間的 RISC-V 學習型作業系統，目標含 Duo S 大核與小核——`make duos` 產生 C906 S-mode、Sv39、單 hart、DW APB UART、內嵌 initramfs 的 S 模式載荷（替換 FIP 的 `LOADER_2ND`，走 SDK FSBL + OpenSBI，不用 U-Boot），`make duos-smallcore` 產生 C906L 原生 M-mode、無 MMU 的核心（UART shell、tmpfs/devfs），與 QEMU virt 共用同一套核心；已實作實體頁與堆積分配、fork/exec/wait、定時排程、VFS、裝置註冊與基本 SMP，shell 支援 `<` `>` `|` 與串流 `wc -c`，另有 `tools/run_syscheck.py` 做 syscall、時鐘與持久化回歸 · 2★
+- [neri/poe](https://github.com/neri/poe) — POE（「POE is Not an Operating System」）：只跑 S 模式、無多工、記憶體保護最小化的早期 OS 實驗專案，異常即停機；平台表中 Milk-V Duo 與 Duo 256M 的啟動、SBI 序列埠、USB 鍵盤、計時器、panic handler 與 USB/SD 區塊裝置全部標為已實作，SD 區塊 I/O 在 Duo 64M/256M 實機驗過，適合當最小 RISC-V S 模式執行環境的閱讀材料 · 3★
 
 **工具鏈與建置環境**
 
@@ -429,6 +431,8 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - [boberace/milkv_duo_dc](https://github.com/boberace/milkv_duo_dc) — VS Code Dev Container
 - [kitnerboy/milkv-duo-buildroot](https://github.com/kitnerboy/milkv-duo-buildroot) — 主線風格 Buildroot BSP
 - [jorgencorrea/milkv-duos-v2](https://github.com/jorgencorrea/milkv-duos-v2) — 把 Arduino 支援補回 SDK V2：v1 的 `arduino` 分支缺的就是 `cvitek_remoteproc` 驅動、保留記憶體與 `c906l_rproc` 裝置樹節點、`burnd` 守護行程，這裡做成 3 個可用 `git am` 套用的 patch，已在 Duo S 實機驗證 SSH / 序列埠 / sketch 上傳；pinpong 適配仍在進行 · 0★
+- [prejudicing/triton2tpu](https://github.com/prejudicing/triton2tpu) — Triton2TPU（v0.2.0rc1）：把受支援的靜態 Triton 程式編譯到 CV181X / Duo S 的 C++/MLIR 編譯器——Python 前端匯出 TTIR、呼叫契約與凍結權重，C++/MLIR 做 SSA、記憶體索引、Mask、迴圈與歸約分析後產生 Top IR，再重用官方 TPU-MLIR 後端輸出 BF16 `.cvimodel`，不經過 ONNX 匯入；已完成適配後的 Triton ResNet18 實機驗證，2026-12-05 用 1000 張實機對照把官方 ONNX 與自研路線的 Top-1（均 57.4%）與預測一致率（99.8%）跑通，附 TTIR/Top/TPU/後端 IR 與編譯日誌 · 0★
+- [Muhammad-Yunus/TPU_Model_Optimizer](https://github.com/Muhammad-Yunus/TPU_Model_Optimizer) — 純瀏覽器（React 19 + TypeScript）的 YOLO 量化與部署工作台：直接解碼 ONNX protobuf、計算每層 INT8 的 scale/zeroPoint、SQNR 與餘弦相似度，用 onnxruntime-web 在頁面上並排跑 FP32 / INT8 偵測框，按 Duo S 512MB 與 reCamera 128MB 的 SRAM/ION 上限校核混合精度 `qtable`（低於 20 dB 的偵測頭自動提 BF16），最後匯出可執行的 TPU-MLIR + TDL-SDK Docker 套件（`compile_tpumlir.sh`、C++ `cvi_tdl` 與 Python `tpu_runtime` 範例） · 0★
 
 **驅動程式與週邊**
 
@@ -474,6 +478,8 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - [vooon/odin-os](https://github.com/vooon/odin-os) — 為 Odin 飛控打造的 Buildroot 外置樹：替 CV1800B / SG2002 板子建置引導鏈、核心、根檔案系統與 USB A/B 分區更新；目前在 Milk-V Duo（CV1800B）上以自家引導鏈開機、經 USB 自我更新，相機到編碼器的鏈路已跑通，小核韌體尚未啟動 · 0★
 - [hitsan/duo-lab](https://github.com/hitsan/duo-lab) — Duo（CV1800B，64 MB）上的兩個實驗：`vcamera` 把板子做成 USB UVC 攝影機，對著麥克風說話時畫面裡插畫的嘴型跟著動；`sobel` 把影像邊緣偵測拆給 Linux 核與 RTOS 核分擔；建置用 duo-examples 的工具鏈 · 0★
 - [xuyifeng77/dianzi-shixun-digital-twin](https://github.com/xuyifeng77/dianzi-shixun-digital-twin) — 電子實訓課程專案「四目邊緣」：2 塊 Duo 256M（SG2002，256 MB，可擴到 4 塊）作邊緣視覺節點、Arduino UNO 作硬即時執行層，比較「推理放邊緣還是中心」兩種架構；Duo 側跑 TDL 人臉偵測（`scrfd_768_432_int8_1x.cvimodel`），橋接腳本 `duo_bridge` v1.5.2 按 JSON schema 經 HTTP 把結果送 PC 看板，帶 29 項離線單測與證據庫 · 0★
+- [Lam920/ghibi_music_player](https://github.com/Lam920/ghibi_music_player) — 在 Duo（CV1800B）上做的吉卜力主題音樂盒：ST7789 1.56 吋 240×320 SPI 螢幕播 GIF、PCM5102（I2S）出聲、DS3231（I2C）計時，三個守護行程靠 Unix 網域通訊端事件匯流排聯動——`event_bus` 用 epoll 做發布訂閱，`display_manager` 把預轉的 `.bin` 影格直接寫 `/dev/fb0`（可切時鐘日曆模式），`music_player` 走 TinyALSA 按 GIF 換曲並調 CV1800B ADC 增益控音量；附 GIF→`.bin` 轉換腳本與 ST7789 framebuffer、DS3231 驅動的核心補丁說明 · 0★
+- [RetroCoreLabs/nd100x](https://github.com/RetroCoreLabs/nd100x) — 用 C 寫的 Norsk Data ND-100 迷你電腦模擬器，帶完整終端機、除錯器與 SINTRAN OS 檢查工具；Release 直接提供 RISC-V 64 musl 的 `nd100x-linux-riscv64.tar.gz`，用 Milk-V `host-tools` 工具鏈交叉編譯、經 `qemu-user-static` 冒煙測試，面向 Duo（CV1800B / C906）；RISC-V 版為省記憶體預設關掉 ND-500 副 CPU · 2★
 
 **硬體與外殼**
 

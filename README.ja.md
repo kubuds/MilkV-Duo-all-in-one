@@ -420,6 +420,8 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 - [DivByDiamond/OnyxOS](https://github.com/DivByDiamond/OnyxOS) — Rust で書かれた RISC-V モノリシックカーネル（C++ ブートローダーとセルフホスト C コンパイラを含め全体で約 272 KB）。SG2000 のプラットフォームドライバを備え、対象ボードに Duo S を挙げています · 0★
 - [iceice666/slime_os](https://github.com/iceice666/slime_os) — upstream seL4 上で動く Rust の `no_std` ユーザー空間システム。`riscv64-sel4-milkv-duo` ターゲットには cv1800b-duo 向け seL4 設定、ペイロードを Duo で起動可能な FIT にまとめるスクリプト、S モードでの実機起動ログが含まれ、その他の検証は主に QEMU aarch64 で行われています · 3★
 - [allegro0132/vibeos](https://github.com/allegro0132/vibeos) — Rust で書かれた capability-secure な単一アドレス空間カーネル。対象ボードに Milk-V Duo（CV1800B）を含む：固定メモリ配置、Sv39、UART0/PLIC、25 MHz タイムベース、ネイティブ microSD/DWMAC、DWC2 USB host（HID、CDC-ECM）を備え、公式 Buildroot SDK 上で FIT/SD イメージを生成する。2026-08-11 に CV1800B 実機で基本検収に合格（セルフテスト 388 項目すべて成功、USB NIC の DHCP と TCP 8 本、SSH 11 項目）。単核 C906B のみ対応で C906L と SMP は未対応、イメージ未公開のため開発中で実用段階ではない · 1★
+- [Czzqq/ziggurat](https://github.com/Czzqq/ziggurat) — ZigguratOS：Zig 製カーネルと Rust `no_std` ユーザー空間で作る RISC-V 学習用 OS。Duo S の大コア／小コアを対象に持ち、`make duos` で C906 S-mode・Sv39・単一 hart・DW APB UART・initramfs 埋め込みの S-mode ペイロード（FIP の `LOADER_2ND` を置換し、SDK FSBL + OpenSBI 上で動作、U-Boot 不要）、`make duos-smallcore` で C906L ネイティブ M-mode・MMU なしのカーネル（UART shell、tmpfs/devfs）を生成し、QEMU virt と同じカーネルコードを共有します。物理ページ／ヒープ確保、fork/exec/wait、タイマースケジューリング、VFS、デバイス登録、基本 SMP を実装し、shell は `<` `>` `|` とストリーミング `wc -c` に対応、`tools/run_syscheck.py` が syscall・時計・永続化の回帰を実行 · 2★
+- [neri/poe](https://github.com/neri/poe) — POE（「POE is Not an Operating System」）：S モードのみで動き、マルチタスクなし・メモリ保護は最小限・例外で停止する初期 OS 実験プロジェクト。プラットフォーム表では Milk-V Duo と Duo 256M の起動、SBI シリアル、USB キーボード、タイマー、panic ハンドラ、USB/SD ブロックデバイスがすべて実装済みとされ、SD ブロック I/O は Duo 64M/256M の実機で検証済み。最小限の RISC-V S モード実行環境を読む教材に向く · 3★
 
 **ツールチェーンとビルド環境**
 
@@ -429,6 +431,8 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 - [boberace/milkv_duo_dc](https://github.com/boberace/milkv_duo_dc) — VS Code Dev Container
 - [kitnerboy/milkv-duo-buildroot](https://github.com/kitnerboy/milkv-duo-buildroot) — メインライン流の Buildroot BSP
 - [jorgencorrea/milkv-duos-v2](https://github.com/jorgencorrea/milkv-duos-v2) — SDK V2 に Arduino サポートを戻す取り組み：v1 の `arduino` ブランチにあった `cvitek_remoteproc` ドライバ、予約メモリ領域と `c906l_rproc` デバイスツリーノード、`burnd` デーモンを 3 本の `git am` 用パッチにまとめたもの。Duo S の実機で SSH・シリアル・スケッチ転送まで確認済み、pinpong 対応は進行中 · 0★
+- [prejudicing/triton2tpu](https://github.com/prejudicing/triton2tpu) — Triton2TPU（v0.2.0rc1）：対応する静的 Triton プログラムを CV181X / Duo S 向け展開パッケージへコンパイルする C++/MLIR コンパイラ。Python フロントエンドが TTIR、呼び出し契約、凍結重みを出力し、C++/MLIR が SSA、メモリアクセス、Mask、ループ、リダクションを解析して Top IR を生成、公式 TPU-MLIR バックエンドで BF16 `.cvimodel` を出力します（ONNX インポート不要）。適応済み Triton ResNet18 は実機検証済みで、2026-12-05 には 1000 枚の実機比較で公式 ONNX 経路と Top-1 57.4%、予測一致率 99.8% を確認。TTIR/Top/TPU/バックエンド IR とビルドログを保持 · 0★
+- [Muhammad-Yunus/TPU_Model_Optimizer](https://github.com/Muhammad-Yunus/TPU_Model_Optimizer) — ブラウザだけで動く（React 19 + TypeScript）YOLO 量子化・展開スタジオ：ONNX protobuf を直接デコードし、層ごとの INT8 scale/zeroPoint、SQNR、コサイン類似度を計算、onnxruntime-web で FP32 と INT8 の検出枠を並べて比較、Duo S 512MB と reCamera 128MB の SRAM/ION 上限に対して混合精度 `qtable` を検証（20 dB 未満の検出ヘッドは自動で BF16 に昇格）し、最後に実行可能な TPU-MLIR + TDL-SDK Docker キット（`compile_tpumlir.sh`、C++ `cvi_tdl`、Python `tpu_runtime` のサンプル）を出力 · 0★
 
 **ドライバとペリフェラル**
 
@@ -474,6 +478,8 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 - [vooon/odin-os](https://github.com/vooon/odin-os) — Odin フライトコントローラ向けの Buildroot 外部ツリー：CV1800B / SG2002 ボードのブートチェーン、カーネル、ルートファイルシステム、USB A/B スロット更新を構築。現在は Milk-V Duo（CV1800B）で独自のブートチェーンから起動し、USB 経由で自己更新、カメラからエンコーダーまでの経路も動作、小コアのファームウェアは未着手 · 0★
 - [hitsan/duo-lab](https://github.com/hitsan/duo-lab) — Duo（CV1800B、64 MB）での実験 2 本：`vcamera` はボードを USB UVC カメラにする（マイクに向かって話すとイラストの口が動く）、`sobel` は画像のエッジ検出を Linux コアと RTOS コアで分担する。ビルドは duo-examples のツールチェーンを使用 · 0★
 - [xuyifeng77/dianzi-shixun-digital-twin](https://github.com/xuyifeng77/dianzi-shixun-digital-twin) — 電子実習の課程プロジェクト「四目エッジ」：Duo 256M（SG2002、256 MB、最大 4 台まで拡張可）2 台をエッジ視覚ノード、Arduino UNO をハードリアルタイム層として、「推論をエッジに置くか中央に置くか」の 2 アーキテクチャを比較。Duo 側では TDL の顔検出（`scrfd_768_432_int8_1x.cvimodel`）を実行し、ブリッジスクリプト `duo_bridge` v1.5.2 が JSON schema に従って HTTP で結果を PC ダッシュボードへ送信。29 項目のオフライン単体テストと証拠ライブラリ付き · 0★
+- [Lam920/ghibi_music_player](https://github.com/Lam920/ghibi_music_player) — Duo（CV1800B）上のジブリ風オルゴール：1.56 インチ 240×320 ST7789 SPI パネルに GIF、PCM5102（I2S）DAC で音声、DS3231（I2C）RTC で時刻を扱い、3 つのデーモンが Unix ドメインソケットのイベントバスで連携します。`event_bus` は epoll の pub/sub ブローカー、`display_manager` は事前変換した `.bin` フレームを `/dev/fb0` に直接書き込み（時計・カレンダー表示にも切替）、`music_player` は TinyALSA で GIF の切替に追従して曲を変え、CV1800B の ADC ゲインで音量を調整。GIF→`.bin` 変換スクリプトと ST7789 framebuffer、DS3231 ドライバのカーネルパッチ手順付き · 0★
+- [RetroCoreLabs/nd100x](https://github.com/RetroCoreLabs/nd100x) — C で書かれた Norsk Data ND-100 ミニコンのエミュレータで、完全なターミナル、デバッガ、SINTRAN OS 検査ツールを備えます。Releases には RISC-V 64 musl 向け `nd100x-linux-riscv64.tar.gz` があり、Milk-V `host-tools` でクロスコンパイルし `qemu-user-static` でスモークテスト済みDuo（CV1800B / C906）向けです。RISC-V 版はメモリ節約のため ND-500 副 CPU を既定で無効化 · 2★
 
 **ハードウェアとケース**
 
