@@ -432,7 +432,7 @@ Duo S 那两个是**同一个商品的两个 SKU**（`id` 相同、`skuId` 不�
 - [kitnerboy/milkv-duo-buildroot](https://github.com/kitnerboy/milkv-duo-buildroot) — 主线风格 Buildroot BSP
 - [jorgencorrea/milkv-duos-v2](https://github.com/jorgencorrea/milkv-duos-v2) — 把 Arduino 支持补回 SDK V2：v1 的 `arduino` 分支缺的就是 `cvitek_remoteproc` 驱动、保留内存与 `c906l_rproc` 设备树节点、`burnd` 守护进程，这里做成 3 个可用 `git am` 套用的 patch，已在 Duo S 实机验证 SSH / 串口 / sketch 上传；pinpong 适配仍在进行 · 0★
 - [prejudicing/triton2tpu](https://github.com/prejudicing/triton2tpu) — Triton2TPU（v0.2.0rc1）：把受支持的静态 Triton 程序编译到 CV181X / Duo S 的 C++/MLIR 编译器——Python 前端导出 TTIR、调用契约与冻结权重，C++/MLIR 做 SSA、访存索引、Mask、循环与归约分析后生成 Top IR，再复用官方 TPU-MLIR 后端出 BF16 `.cvimodel`，不经过 ONNX 导入；已完成适配后的 Triton ResNet18 实板验证，2026-12-05 用 1000 张实板对照把官方 ONNX 与自研路线的 Top-1（均 57.4%）与预测一致率（99.8%）跑通，附 TTIR/Top/TPU/后端 IR 与编译日志 · 0★
-- [Muhammad-Yunus/TPU_Model_Optimizer](https://github.com/Muhammad-Yunus/TPU_Model_Optimizer) — 纯浏览器（React 19 + TypeScript）的 YOLO 量化与部署工作台：直接解码 ONNX protobuf、算每层 INT8 的 scale/zeroPoint、SQNR 与余弦相似度，用 onnxruntime-web 在页面上并排跑 FP32 / INT8 检测框，按 Duo S 512MB 与 reCamera 128MB 的 SRAM/ION 上限校核混合精度 `qtable`（低于 20 dB 的检测头自动提 BF16），最后导出可执行的 TPU-MLIR + TDL-SDK Docker 套件（`compile_tpumlir.sh`、C++ `cvi_tdl` 与 Python `tpu_runtime` 示例） · 0★
+- [Muhammad-Yunus/TPU_Model_Optimizer](https://github.com/Muhammad-Yunus/TPU_Model_Optimizer) — 浏览器端（React 19 + TypeScript）的 YOLO 量化与部署工作台：直接解码 ONNX protobuf、算每层 INT8 的 scale/zeroPoint、SQNR 与余弦相似度，用 onnxruntime-web 在页面上并排跑 FP32 / INT8 检测框，按 Duo S 512MB 与 reCamera 128MB 的 SRAM/ION 上限校核混合精度 `qtable`（低于 20 dB 的检测头自动提 BF16），最后导出可执行的 TPU-MLIR + TDL-SDK Docker 套件（`compile_tpumlir.sh`、C++ `cvi_tdl` 与 Python `tpu_runtime` 示例） · 0★
 
 **驱动与外设**
 
