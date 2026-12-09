@@ -480,6 +480,7 @@ Duo S 那两个是**同一个商品的两个 SKU**（`id` 相同、`skuId` 不�
 - [xuyifeng77/dianzi-shixun-digital-twin](https://github.com/xuyifeng77/dianzi-shixun-digital-twin) — 电子实训课程项目「四目边缘」：2 块 Duo 256M（SG2002，256 MB，可扩到 4 块）作边缘视觉节点、Arduino UNO 作硬实时执行层，比较「推理放边缘还是中心」两种架构；Duo 侧跑 TDL 人脸检测（`scrfd_768_432_int8_1x.cvimodel`），桥接脚本 `duo_bridge` v1.5.2 按 JSON schema 经 HTTP 把结果送 PC 看板，带 29 项离线单测与证据库 · 0★
 - [Lam920/ghibi_music_player](https://github.com/Lam920/ghibi_music_player) — 在 Duo（CV1800B）上做的吉卜力主题音乐盒：ST7789 1.56 寸 240×320 SPI 屏放 GIF、PCM5102（I2S）出声、DS3231（I2C）走时，三个守护进程靠 Unix 域套接字事件总线联动——`event_bus` 用 epoll 做发布订阅，`display_manager` 把预转的 `.bin` 帧直接写 `/dev/fb0`（可切时钟日历模式），`music_player` 走 TinyALSA 按 GIF 切曲并调 CV1800B ADC 增益控音量；附 GIF→`.bin` 转换脚本与 ST7789 framebuffer、DS3231 驱动的内核补丁说明 · 0★
 - [RetroCoreLabs/nd100x](https://github.com/RetroCoreLabs/nd100x) — 用 C 写的 Norsk Data ND-100 小型机模拟器，带完整终端、调试器与 SINTRAN OS 检查工具；Release 直接提供 RISC-V 64 musl 的 `nd100x-linux-riscv64.tar.gz`，用 Milk-V `host-tools` 工具链交叉编译、经 `qemu-user-static` 冒烟测试，面向 Duo（CV1800B / C906）；RISC-V 版为省内存默认关掉 ND-500 副 CPU · 2★
+- [Shmeeeh/CS4250-Project](https://github.com/Shmeeeh/CS4250-Project) — 课程项目「迷你街机柜」：原打算整机跑在 Duo S 上，因板子没有 HDMI、高分屏加模拟器又太吃力，改成 Duo S 只当控制器编码板——在 Arduino 核（`remoteproc0`）上轮询 J3 排针的 10 个街机输入（`INPUT_PULLUP`，5 ms 消抖），状态一变就经 `UART1_TX`（Pin 18）向树莓派 3 发 3 字节 `[0xAA, 高字节, 低字节]`，对端用 Python `uinput` 桥接成虚拟手柄；后来还试成让 Duo S 的 Linux 核直接经 USB-C 模拟 USB 手柄，响应更好，最终采用这条路线 · 0★
 
 **硬件与外壳**
 
