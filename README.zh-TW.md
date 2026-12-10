@@ -382,6 +382,7 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - [gtxzsxxk/milkv-duo-firmware-fsbl](https://github.com/gtxzsxxk/milkv-duo-firmware-fsbl) — FSBL 實作 · 6★
 - [Taumille/uboot-milkv](https://github.com/Taumille/uboot-milkv) — 已消失的官方 u-boot 儲存庫的社群 fork
 - [NixVegas/sophgone](https://github.com/NixVegas/sophgone) — SG2000/SG200x 遮罩 ROM 安全開機繞過：一個 polyglot `fip.bin` 同時劫持 A53 與 C906 的 BootROM，在校驗前取得 EL3 / M 態執行權，再依 GPIO strap 鏈式載入 NixOS；安全公告點名 Milk-V Duo S 與 Duo Module 01 受影響，ROM 本身無法修補 · 4★
+- [slopization/u-boot-cv181x](https://github.com/slopization/u-boot-cv181x) — SG2002（Duo 256M / Duo S）的 U-Boot v2026.04 + OpenSBI v1.8.1 單棵原始碼樹：板級 DTS 輸入、FIP 組裝工具與原廠韌體 blob 都放在 `firmware/` 下，並附 Debian 3.0 (quilt) 打包配方；原先的八條 quilt 補丁已全部提成原始碼提交，配方目前不帶任何補丁 · 0★
 
 **發行版與系統映像檔**
 
@@ -402,6 +403,7 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - [cybersyn-stm/milkv_duo_sdk](https://github.com/cybersyn-stm/milkv_duo_sdk) — Duo 256M（SG2002）的定製 SDK V2：大核 C906B 跑 Linux、小核 C906L 跑 RT-Thread，由 FSBL 分別啟動、互不依賴；另帶 RTL8188FU WiFi 驅動與 hostapd AP 模式、DS3231 RTC（I2C1）時鐘同步、內建 Web 服務與 YOLOv5 手勢識別 overlay，並修掉非 root 使用者建置時根檔案系統的屬主問題 · 0★
 - [beitlab-inc/beitlab-os-milkv-duo-sdk](https://github.com/beitlab-inc/beitlab-os-milkv-duo-sdk) — Duo S 的機器人映像與工具鏈（MIT，0.4.1）：在官方 SDK 上打 10 個補丁，補上 C906L 的 `remoteproc` 驅動、保留記憶體與 DTS 片段、根檔案系統 overlay；映像內建序列埠配網精靈（J22，115200 8N1）、一般使用者 `beitlab` + sudo + SSH 公鑰登入，並附 PlatformIO 範例——PC 端把 C906 ELF 傳上去後只重啟小核，Linux 與 SSH 連線不斷；0.4.1 的 SD 映像已在本地建置並在 Duo S 上跑過驗收（2026-11-19），GitHub Release 尚未發布 · 0★
 - [queenkjuul/milkv-duo-snap](https://github.com/queenkjuul/milkv-duo-snap) — 用 `ubuntu-image classic` 產生 Ubuntu 記憶卡的 gadget snap：Duo S 與 Duo 256M 各有一套 `-src`（建置用）與預建分支（`duos` / `duo256m`，在 YAML 裡以 `type: prebuilt` 引用即可直接產卡），底包是同作者的 `milkv-duo-ubuntu` · 0★
+- [slopization/linux-cv181x-sodoport-debian](https://github.com/slopization/linux-cv181x-sodoport-debian) — Duo 256M（SG2002 家族，含 NanoKVM PCIe）的 Linux 7.1 Debian 核心打包配方：核心原始碼在同作者的 `linux-cv181x-sodoport` 倉庫 `cv181x` 分支（基於 v7.3，相機、pinctrl、乙太網路、CV1800B 看門狗節點與 Wave420L 等八個硬體提交按主題分支堆疊），NanoKVM PCIe 的板級裝置樹與看門狗啟用不進原始碼分支、改由 `debian/patches` 攜帶 · 0★
 
 **RTOS 與裸機**
 

@@ -382,6 +382,7 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 - [gtxzsxxk/milkv-duo-firmware-fsbl](https://github.com/gtxzsxxk/milkv-duo-firmware-fsbl) — FSBL の実装 · 6★
 - [Taumille/uboot-milkv](https://github.com/Taumille/uboot-milkv) — すでに消えた公式 u-boot リポジトリのコミュニティ fork
 - [NixVegas/sophgone](https://github.com/NixVegas/sophgone) — SG2000/SG200x のマスク ROM によるセキュアブート回避：1 つの polyglot `fip.bin` が A53 と C906 の両方の BootROM を乗っ取り、検証前に EL3 / M モードの実行権を得て、GPIO ストラップで選ばれたコアに NixOS をチェーンロードする。セキュリティ勧告は Milk-V Duo S と Duo Module 01 を対象として明記しており、ROM 側に修正はない · 4★
+- [slopization/u-boot-cv181x](https://github.com/slopization/u-boot-cv181x) — SG2002（Duo 256M / Duo S）向けの U-Boot v2026.04 + OpenSBI v1.8.1 を 1 本のツリーにまとめた構成：ボード DTS の入力、FIP 組み立てツール、ベンダーのファームウェア blob を `firmware/` に置き、Debian 3.0 (quilt) のパッケージレシピを添える。従来の 8 本の quilt パッチはすべてソースのコミットに移したため、レシピ側にパッチはない · 0★
 
 **ディストリビューションとシステムイメージ**
 
@@ -402,6 +403,7 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 - [cybersyn-stm/milkv_duo_sdk](https://github.com/cybersyn-stm/milkv_duo_sdk) — Duo 256M（SG2002）向けカスタム SDK V2：大コア C906B で Linux、小コア C906L で RT-Thread を動かし、FSBL がそれぞれ独立に起動する。RTL8188FU WiFi ドライバと hostapd の AP モード、DS3231 RTC（I2C1）の時刻同期、組み込み Web サービス、YOLOv5 手ジェスチャー認識の overlay を含み、非 root ユーザーでのビルド時にルートファイルシステムの所有者が壊れる問題も修正 · 0★
 - [beitlab-inc/beitlab-os-milkv-duo-sdk](https://github.com/beitlab-inc/beitlab-os-milkv-duo-sdk) — Duo S 向けのロボティクス用イメージとツールチェーン（MIT、0.4.1）：公式 SDK に 10 個のパッチを当て、C906L の `remoteproc` ドライバ、予約メモリ、DTS フラグメント、ルートファイルシステムの overlay を追加。イメージにはシリアル経由の Wi-Fi 設定ウィザード（J22、115200 8N1）、通常ユーザー `beitlab` と sudo・SSH 公開鍵ログイン、PlatformIO のサンプルを同梱——PC 側で C906 の ELF をクロスコンパイルして転送すると小コアだけが再起動し、Linux と SSH セッションは維持される。0.4.1 の SD イメージはローカルでビルドし Duo S 実機で受け入れ試験済み（2026-11-19）だが、GitHub Release は未公開 · 0★
 - [queenkjuul/milkv-duo-snap](https://github.com/queenkjuul/milkv-duo-snap) — `ubuntu-image classic` で Ubuntu の SD カードを作るための gadget snap。Duo S と Duo 256M それぞれに `-src`（ビルド用）とプリビルドブランチ（`duos` / `duo256m`）があり、YAML で `type: prebuilt` として参照すればそのままカードを作れる。ベースイメージのレシピは同一作者の `milkv-duo-ubuntu` · 0★
+- [slopization/linux-cv181x-sodoport-debian](https://github.com/slopization/linux-cv181x-sodoport-debian) — Duo 256M（SG2002 系、NanoKVM PCIe を含む）向け Linux 7.1 の Debian カーネルパッケージレシピ：カーネル本体は同一作者の `linux-cv181x-sodoport` リポジトリ `cv181x` ブランチ（v7.3 ベース。カメラ、pinctrl、Ethernet、CV1800B のウォッチドッグノード、Wave420L など 8 つのハードウェアコミットをトピックブランチとして積み上げ）、NanoKVM PCIe のボード DTS とウォッチドッグ有効化はソースブランチに載せず `debian/patches` で持つ · 0★
 
 **RTOS とベアメタル**
 
