@@ -424,6 +424,7 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - [allegro0132/vibeos](https://github.com/allegro0132/vibeos) — 以 Rust 寫的 capability-secure 單一位址空間核心，目標板含 Milk-V Duo（CV1800B）：固定記憶體佈局、Sv39、UART0/PLIC、25 MHz 時基、原生 microSD/DWMAC 與 DWC2 USB host（HID、CDC-ECM），按官方 Buildroot SDK 打包 FIT/SD 映像；2026-08-11 在 CV1800B 實機通過基礎驗收（自檢 388 項全過、USB 網卡 DHCP 加 8 條 TCP、SSH 11 項）；只支援單核 C906B，C906L 與 SMP 未支援，尚未發映像，屬在做不等可用 · 1★
 - [Czzqq/ziggurat](https://github.com/Czzqq/ziggurat) — ZigguratOS：以 Zig 寫核心、Rust `no_std` 寫使用者空間的 RISC-V 學習型作業系統，目標含 Duo S 大核與小核——`make duos` 產生 C906 S-mode、Sv39、單 hart、DW APB UART、內嵌 initramfs 的 S 模式載荷（替換 FIP 的 `LOADER_2ND`，走 SDK FSBL + OpenSBI，不用 U-Boot），`make duos-smallcore` 產生 C906L 原生 M-mode、無 MMU 的核心（UART shell、tmpfs/devfs），與 QEMU virt 共用同一套核心；已實作實體頁與堆積分配、fork/exec/wait、定時排程、VFS、裝置註冊與基本 SMP，shell 支援 `<` `>` `|` 與串流 `wc -c`，另有 `tools/run_syscheck.py` 做 syscall、時鐘與持久化回歸 · 2★
 - [neri/poe](https://github.com/neri/poe) — POE（「POE is Not an Operating System」）：只跑 S 模式、無多工、記憶體保護最小化的早期 OS 實驗專案，異常即停機；平台表中 Milk-V Duo 與 Duo 256M 的啟動、SBI 序列埠、USB 鍵盤、計時器、panic handler 與 USB/SD 區塊裝置全部標為已實作，SD 區塊 I/O 在 Duo 64M/256M 實機驗過，適合當最小 RISC-V S 模式執行環境的閱讀材料 · 3★
+- [pengzechen/avatar-next](https://github.com/pengzechen/avatar-next) — Avatar OS：64 位 freestanding 核心，AArch64 / RISC-V 64 / x86_64 三架構走 Linux 系統呼叫 ABI；目標板含 SG2002（LicheeRV Nano / Milk-V Duo S），`PLATFORM=sg2002-riscv64` 已上板，SD 卡 rootfs 走 sdblk、單核、無 H 擴充。同一核心帶 busybox 與動態 musl 使用者態、ext4/FAT、lwIP，自己的 RT 排程類（FIFO/RR 1..99、巢狀 PI 鏈、RT throttling），虛擬化（RISC-V H 擴充）在 QEMU 上跑；板級文件給了序列埠、造卡、上電與預期輸出，MIT · 9★
 
 **工具鏈與建置環境**
 
