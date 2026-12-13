@@ -117,6 +117,7 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - [Fedora 41 映像站](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/Duo/images/latest/) —— Fedora-V Force 維護，跟著上游滾動
 - [Ubuntu 22.04](https://github.com/ambraglow/milkv-duo-ubuntu) —— 映像檔建置腳本，也能編 Duo 256M 的
 - [Debian / Ubuntu 映像檔建置器](https://github.com/logicethos/Milk-V_Duo_Linux2SD) —— 自己出映像檔用這個
+- [Debian 13（trixie，64MB 專用）](https://github.com/dodolia907/milkv-duo-debian) —— 現成映像檔與出卡腳本：ION 歸零換約 63MB 可用記憶體，代價是相機不可用
 - [Arch Linux](https://community.milkv.io/t/arch-linux-on-milkv-duo-milkv-duo-arch-linux/329) · [Alpine Linux](https://github.com/cwt/duo-buildroot-sdk/releases/tag/poc1) · [Debian 完整映像檔](https://community.milkv.io/t/milkv-duo-duo-debian-full-7z-519m-download/862)
 - [OpenWrt / VizOS](https://github.com/Pillar1989/VizOS) · [Zephyr（輔助核）](https://github.com/kinsamanka/milkv-zephyros) · [Yocto 層](https://github.com/kinsamanka/meta-milkv)
 - [RT-Thread cvitek BSP](https://github.com/RT-Thread/rt-thread/tree/master/bsp/cvitek)（[RISC-V RT-Thread 程式設計指南](https://riscv-rtthread-programming-manual.readthedocs.io/zh-cn/latest/)） · [ThreadX 移植](https://github.com/saicogn/ThreadX-to-RISC-V64)
@@ -404,6 +405,7 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - [beitlab-inc/beitlab-os-milkv-duo-sdk](https://github.com/beitlab-inc/beitlab-os-milkv-duo-sdk) — Duo S 的機器人映像與工具鏈（MIT，0.4.1）：在官方 SDK 上打 10 個補丁，補上 C906L 的 `remoteproc` 驅動、保留記憶體與 DTS 片段、根檔案系統 overlay；映像內建序列埠配網精靈（J22，115200 8N1）、一般使用者 `beitlab` + sudo + SSH 公鑰登入，並附 PlatformIO 範例——PC 端把 C906 ELF 傳上去後只重啟小核，Linux 與 SSH 連線不斷；0.4.1 的 SD 映像已在本地建置並在 Duo S 上跑過驗收（2026-11-19），GitHub Release 尚未發布 · 0★
 - [queenkjuul/milkv-duo-snap](https://github.com/queenkjuul/milkv-duo-snap) — 用 `ubuntu-image classic` 產生 Ubuntu 記憶卡的 gadget snap：Duo S 與 Duo 256M 各有一套 `-src`（建置用）與預建分支（`duos` / `duo256m`，在 YAML 裡以 `type: prebuilt` 引用即可直接產卡），底包是同作者的 `milkv-duo-ubuntu` · 0★
 - [slopization/linux-cv181x-sodoport-debian](https://github.com/slopization/linux-cv181x-sodoport-debian) — Duo 256M（SG2002 家族，含 NanoKVM PCIe）的 Linux 7.1 Debian 核心打包配方：核心原始碼在同作者的 `linux-cv181x-sodoport` 倉庫 `cv181x` 分支（基於 v7.3，相機、pinctrl、乙太網路、CV1800B 看門狗節點與 Wave420L 等八個硬體提交按主題分支堆疊），NanoKVM PCIe 的板級裝置樹與看門狗啟用不進原始碼分支、改由 `debian/patches` 攜帶 · 0★
+- [dodolia907/milkv-duo-debian](https://github.com/dodolia907/milkv-duo-debian) — Duo 64MB（CV1800B）的 Debian 13（trixie，riscv64）出卡配方：廠商 SDK 只用來出 FSBL / OpenSBI / U-Boot 與 5.10 核心，根檔案系統交給 `mmdebstrap` 現裝，並把 5.10 defconfig 裡缺的 systemd 相依項目（cgroups、namespaces、`FHANDLE`、`SIGNALFD` 等）補進核心；ION 設為 0（廠商預設留約 26.8MB 給相機，這裡全讓給 Linux，可用記憶體約 63MB，相機隨之不可用），配 zram（lz4）與首次開機建立的 256MB swap 檔案；USB-C 埠當 NCM 網路卡用（板子 `192.168.42.1`，Windows 10 用 RNDIS）；v0.1.0（2026-12-13）已發預建映像檔（35MB `.img.xz` + `SHA256SUMS`），真機驗過開機 · 0★
 
 **RTOS 與裸機**
 

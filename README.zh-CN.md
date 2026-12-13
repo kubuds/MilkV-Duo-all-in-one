@@ -117,6 +117,7 @@ Duo S 那两个是**同一个商品的两个 SKU**（`id` 相同、`skuId` 不�
 - [Fedora 41 镜像站](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/Duo/images/latest/) —— Fedora-V Force 维护，跟着上游滚动
 - [Ubuntu 22.04](https://github.com/ambraglow/milkv-duo-ubuntu) —— 镜像构建脚本，也能编 Duo 256M 的
 - [Debian / Ubuntu 镜像构建器](https://github.com/logicethos/Milk-V_Duo_Linux2SD) —— 自己出镜像用这个
+- [Debian 13（trixie，64MB 专用）](https://github.com/dodolia907/milkv-duo-debian) —— 现成镜像与出卡脚本：ION 归零换约 63MB 可用内存，代价是相机不可用
 - [Arch Linux](https://community.milkv.io/t/arch-linux-on-milkv-duo-milkv-duo-arch-linux/329) · [Alpine Linux](https://github.com/cwt/duo-buildroot-sdk/releases/tag/poc1) · [Debian 全量镜像](https://community.milkv.io/t/milkv-duo-duo-debian-full-7z-519m-download/862)
 - [OpenWrt / VizOS](https://github.com/Pillar1989/VizOS) · [Zephyr（辅助核）](https://github.com/kinsamanka/milkv-zephyros) · [Yocto 层](https://github.com/kinsamanka/meta-milkv)
 - [RT-Thread cvitek BSP](https://github.com/RT-Thread/rt-thread/tree/master/bsp/cvitek)（[RISC-V RT-Thread 编程指南](https://riscv-rtthread-programming-manual.readthedocs.io/zh-cn/latest/)） · [ThreadX 移植](https://github.com/saicogn/ThreadX-to-RISC-V64)
@@ -404,6 +405,7 @@ Duo S 那两个是**同一个商品的两个 SKU**（`id` 相同、`skuId` 不�
 - [beitlab-inc/beitlab-os-milkv-duo-sdk](https://github.com/beitlab-inc/beitlab-os-milkv-duo-sdk) — Duo S 的机器人镜像与工具链（MIT，0.4.1）：在官方 SDK 上打 10 个补丁，补上 C906L 的 `remoteproc` 驱动、保留内存与 DTS 片段、根文件系统 overlay；镜像内置串口配网向导（J22，115200 8N1）、普通用户 `beitlab` + sudo + SSH 公钥登录，并附 PlatformIO 示例——PC 侧把 C906 ELF 传上去后只重启小核，Linux 与 SSH 会话不断；0.4.1 的 SD 镜像已在本地构建并在 Duo S 上跑过验收（2026-11-19），GitHub Release 尚未发布 · 0★
 - [queenkjuul/milkv-duo-snap](https://github.com/queenkjuul/milkv-duo-snap) — 用 `ubuntu-image classic` 出 Ubuntu 卡的 gadget snap：Duo S 与 Duo 256M 各有一套 `-src`（构建用）和预构建分支（`duos` / `duo256m`，在 YAML 里按 `type: prebuilt` 引用即可直接出卡），底包是同作者的 `milkv-duo-ubuntu` · 0★
 - [slopization/linux-cv181x-sodoport-debian](https://github.com/slopization/linux-cv181x-sodoport-debian) — Duo 256M（SG2002 家族，含 NanoKVM PCIe）的 Linux 7.1 Debian 内核打包配方：内核源码在同作者的 `linux-cv181x-sodoport` 仓库 `cv181x` 分支（基于 v7.3，摄像头、pinctrl、以太网、CV1800B 看门狗节点与 Wave420L 等八个硬件提交按主题分支堆叠），NanoKVM PCIe 的板级设备树与看门狗使能不进源码分支、改由 `debian/patches` 携带 · 0★
+- [dodolia907/milkv-duo-debian](https://github.com/dodolia907/milkv-duo-debian) — Duo 64MB（CV1800B）的 Debian 13（trixie，riscv64）出卡配方：厂商 SDK 只用来出 FSBL / OpenSBI / U-Boot 与 5.10 内核，根文件系统交给 `mmdebstrap` 现装，并把 5.10 defconfig 里缺的 systemd 依赖项（cgroups、namespaces、`FHANDLE`、`SIGNALFD` 等）补进内核；ION 设为 0（厂商默认留约 26.8MB 给相机，这里全让给 Linux，可用内存约 63MB，相机随之不可用），配 zram（lz4）与首次启动创建的 256MB swap 文件；USB-C 口当 NCM 网卡用（板子 `192.168.42.1`，Windows 10 用 RNDIS）；v0.1.0（2026-12-13）已发预构建镜像（35MB `.img.xz` + `SHA256SUMS`），真机验过启动 · 0★
 
 **RTOS 与裸机**
 
