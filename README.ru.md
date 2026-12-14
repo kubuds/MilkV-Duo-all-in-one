@@ -497,7 +497,7 @@
 
 ## 11. Проекты на Gitee и китайские руководства
 
-**Gitee (19 проектов)**
+**Gitee (21 проект)**
 
 - [tinylab/milkv-buildroot](https://gitee.com/tinylab/milkv-buildroot) — проект сборки Buildroot для зеркала сообщества TinyLab
 - [tinylab/duo-buildroot-sdk](https://gitee.com/tinylab/duo-buildroot-sdk) — китайское зеркало официального SDK V1
@@ -518,6 +518,8 @@
 - [openeuler/UniProton](https://gitee.com/openeuler/UniProton) — примеры для большого и малого ядер, включая `demos/milkv-duo` · 73★ (репозиторий переехал на AtomGit)
 - [k0059/duo-buildroot-sdk-v2](https://gitee.com/k0059/duo-buildroot-sdk-v2) — ветка sg200x-evb SDK V2
 - [xju_kjc/duo-buildroot-sdk](https://gitee.com/xju_kjc/duo-buildroot-sdk) — полное зеркало SDK V1 (README на китайском/японском/английском)
+- [jinghang/hos](https://gitee.com/jinghang/hos) — HOS: минимальная bare-metal система для Duo 256M (SG2002), использующая FSBL/OpenSBI/U-Boot из SDK: U-Boot загружает S-mode ядро по адресу `0x80200000` через FIT, и ядро печатает `Hello Hos` в UART. В комплекте драйвер ST7789V (240×320, SPI2) с опросом и растровый шрифт 16×32; в документации описаны отладка по JTAG (GP0~GP3 переводятся в режим 4-wire JTAG, используется CKLink + T-Head DebugServer) и обновление `boot.sd` через U-Boot `fatload`; тулчейн — урезанный [host-tools](https://gitee.com/jinghang/host-tools)
+- [adrian-tobar/duos-buildroot-arm](https://gitee.com/adrian-tobar/duos-buildroot-arm) — ветка `ap_img` SDK V2 для Duo S: убраны модули мультимедиа/Bluetooth и лишние пользовательские утилиты ради уменьшения образа, настроены IPv6 и udhcpc, добавлены конфиги hostapd/dnsmasq и загрузочный скрипт `S99zz-ap-network` — на выходе сразу образ точки доступа Wi-Fi; по словам автора, сборка возможна на ARM-платформе
 
 **Китайские руководства и статьи (23 материала)**
 

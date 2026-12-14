@@ -497,7 +497,7 @@ Clasificados por uso. El número de estrellas y la fecha del último commit son 
 
 ## 11. Proyectos en Gitee y tutoriales en chino
 
-**Gitee (19)**
+**Gitee (21)**
 
 - [tinylab/milkv-buildroot](https://gitee.com/tinylab/milkv-buildroot) — proyecto de compilación con Buildroot del espejo de la comunidad 泰晓
 - [tinylab/duo-buildroot-sdk](https://gitee.com/tinylab/duo-buildroot-sdk) — espejo nacional del SDK V1 oficial
@@ -518,6 +518,8 @@ Clasificados por uso. El número de estrellas y la fecha del último commit son 
 - [openeuler/UniProton](https://gitee.com/openeuler/UniProton) — incluye ejemplos de doble núcleo en `demos/milkv-duo` · 73★ (el repositorio se ha trasladado a AtomGit)
 - [k0059/duo-buildroot-sdk-v2](https://gitee.com/k0059/duo-buildroot-sdk-v2) — rama sg200x-evb del SDK V2
 - [xju_kjc/duo-buildroot-sdk](https://gitee.com/xju_kjc/duo-buildroot-sdk) — espejo completo del SDK V1 (README en chino/japonés/inglés)
+- [jinghang/hos](https://gitee.com/jinghang/hos) — HOS: sistema bare-metal mínimo para la Duo 256M (SG2002) que reutiliza FSBL/OpenSBI/U-Boot del SDK; U-Boot carga mediante FIT un kernel en modo S en `0x80200000` y el kernel imprime `Hello Hos` por la UART. Incluye un driver ST7789V (240×320, SPI2, por sondeo) y una fuente de mapa de bits de 16×32; la documentación cubre la depuración por JTAG (GP0~GP3 conmutados a 4-wire JTAG, con CKLink + T-Head DebugServer) y la actualización de `boot.sd` mediante U-Boot `fatload`; la cadena de compilación es un [host-tools](https://gitee.com/jinghang/host-tools) recortado
+- [adrian-tobar/duos-buildroot-arm](https://gitee.com/adrian-tobar/duos-buildroot-arm) — rama `ap_img` del SDK V2 para la Duo S: quita módulos de multimedia/Bluetooth y utilidades de usuario sobrantes para reducir la imagen, configura IPv6 y udhcpc, añade la configuración de hostapd/dnsmasq y un script de arranque `S99zz-ap-network`, y genera directamente una imagen de punto de acceso Wi-Fi; el repositorio indica que compila en plataformas ARM
 
 **Tutoriales y artículos en chino (23)**
 

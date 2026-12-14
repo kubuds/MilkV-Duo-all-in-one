@@ -497,7 +497,7 @@ Nach Einsatzzweck gegliedert. Star-Zahlen und Datum des letzten Commits sind ein
 
 ## 11. Gitee-Projekte und chinesischsprachige Anleitungen
 
-**Gitee (19 Stück)**
+**Gitee (21 Stück)**
 
 - [tinylab/milkv-buildroot](https://gitee.com/tinylab/milkv-buildroot) — Buildroot-Buildprojekt für die Images der TinyLab-Community
 - [tinylab/duo-buildroot-sdk](https://gitee.com/tinylab/duo-buildroot-sdk) — in China gehosteter Mirror des offiziellen V1 SDK
@@ -518,6 +518,8 @@ Nach Einsatzzweck gegliedert. Star-Zahlen und Datum des letzten Commits sind ein
 - [openeuler/UniProton](https://gitee.com/openeuler/UniProton) — enthält `demos/milkv-duo` mit Beispielen für großen und kleinen Kern · 73★ (das Repository ist inzwischen zu AtomGit umgezogen)
 - [k0059/duo-buildroot-sdk-v2](https://gitee.com/k0059/duo-buildroot-sdk-v2) — sg200x-evb-Zweig von SDK V2
 - [xju_kjc/duo-buildroot-sdk](https://gitee.com/xju_kjc/duo-buildroot-sdk) — vollständiger Mirror des V1 SDK (README auf Chinesisch/Japanisch/Englisch)
+- [jinghang/hos](https://gitee.com/jinghang/hos) — HOS: ein minimales Bare-Metal-System für das Duo 256M (SG2002), das FSBL/OpenSBI/U-Boot aus dem SDK wiederverwendet; U-Boot lädt per FIT einen S-Mode-Kernel nach `0x80200000`, der `Hello Hos` auf der UART ausgibt. Enthalten sind ein ST7789V-Treiber (240×320, SPI2, Polling) und eine 16×32-Bitmap-Schrift; die Doku beschreibt JTAG-Debugging (GP0~GP3 auf 4-wire JTAG umgeschaltet, mit CKLink + T-Head DebugServer) und das Aktualisieren von `boot.sd` per U-Boot `fatload`; die Toolchain ist ein abgespecktes [host-tools](https://gitee.com/jinghang/host-tools)
+- [adrian-tobar/duos-buildroot-arm](https://gitee.com/adrian-tobar/duos-buildroot-arm) — SDK-V2-Zweig `ap_img` für das Duo S: entfernt Multimedia-/Bluetooth-Module und überflüssige Benutzerwerkzeuge, um das Image zu verkleinern, konfiguriert IPv6 und udhcpc, ergänzt hostapd/dnsmasq-Konfigurationen und ein `S99zz-ap-network`-Init-Skript und erzeugt so direkt ein Wi-Fi-AP-Image; laut Repository ist der Build auf ARM-Plattformen möglich
 
 **Chinesischsprachige Anleitungen und Artikel (23 Stück)**
 

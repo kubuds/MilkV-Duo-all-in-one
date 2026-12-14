@@ -497,7 +497,7 @@ Grouped by use. Star counts and last-commit dates are a snapshot from 2026-10-31
 
 ## 11. Gitee projects and Chinese-language tutorials
 
-**Gitee (19)**
+**Gitee (21)**
 
 - [tinylab/milkv-buildroot](https://gitee.com/tinylab/milkv-buildroot) — Buildroot build project for the TinyLab community images
 - [tinylab/duo-buildroot-sdk](https://gitee.com/tinylab/duo-buildroot-sdk) — domestic mirror of the official V1 SDK
@@ -518,6 +518,8 @@ Grouped by use. Star counts and last-commit dates are a snapshot from 2026-10-31
 - [openeuler/UniProton](https://gitee.com/openeuler/UniProton) — includes big/little-core examples in `demos/milkv-duo` · 73★ (repository has moved to AtomGit)
 - [k0059/duo-buildroot-sdk-v2](https://gitee.com/k0059/duo-buildroot-sdk-v2) — sg200x-evb branch of SDK V2
 - [xju_kjc/duo-buildroot-sdk](https://gitee.com/xju_kjc/duo-buildroot-sdk) — complete mirror of the V1 SDK (Chinese/Japanese/English README)
+- [jinghang/hos](https://gitee.com/jinghang/hos) — HOS: a minimal bare-metal system for the Duo 256M (SG2002) that reuses the SDK's FSBL/OpenSBI/U-Boot, with U-Boot loading an S-mode kernel to `0x80200000` via FIT and the kernel printing `Hello Hos` on the UART. It ships an ST7789V (240×320, SPI2) polling driver and a 16×32 bitmap font, and the docs describe JTAG debugging (GP0~GP3 muxed to 4-wire JTAG, used with CKLink + T-Head DebugServer) plus updating `boot.sd` through U-Boot `fatload`; the toolchain is a trimmed [host-tools](https://gitee.com/jinghang/host-tools)
+- [adrian-tobar/duos-buildroot-arm](https://gitee.com/adrian-tobar/duos-buildroot-arm) — SDK V2 branch `ap_img` for the Duo S: drops multimedia/Bluetooth modules and extra user tools to shrink the image, configures IPv6 and udhcpc, then adds hostapd/dnsmasq configs and an `S99zz-ap-network` init script to produce a Wi-Fi AP image directly; the repo says it builds on ARM hosts
 
 **Chinese-language tutorials and articles (23)**
 
