@@ -497,7 +497,7 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 
 ## 11. Gitee プロジェクトと中国語チュートリアル
 
-**Gitee（19 件）**
+**Gitee（21 件）**
 
 - [tinylab/milkv-buildroot](https://gitee.com/tinylab/milkv-buildroot) — 泰晓コミュニティのミラー用 Buildroot ビルドプロジェクト
 - [tinylab/duo-buildroot-sdk](https://gitee.com/tinylab/duo-buildroot-sdk) — 公式 V1 SDK の中国国内ミラー
@@ -518,6 +518,8 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 - [openeuler/UniProton](https://gitee.com/openeuler/UniProton) — `demos/milkv-duo` を含む大小コアのサンプル · 73★（リポジトリは AtomGit に移転済み）
 - [k0059/duo-buildroot-sdk-v2](https://gitee.com/k0059/duo-buildroot-sdk-v2) — SDK V2 の sg200x-evb ブランチ
 - [xju_kjc/duo-buildroot-sdk](https://gitee.com/xju_kjc/duo-buildroot-sdk) — V1 SDK の完全ミラー（中/日/英 README）
+- [jinghang/hos](https://gitee.com/jinghang/hos) — HOS：Duo 256M（SG2002）上のベアメタル最小システム。SDK の FSBL/OpenSBI/U-Boot を流用し、U-Boot が FIT で S モードのカーネルを `0x80200000` にロード、カーネルは UART に `Hello Hos` と出力する。ST7789V（240×320、SPI2）のポーリングドライバと 16×32 ドットフォントを同梱し、JTAG デバッグ（GP0~GP3 を 4-wire JTAG に切り替え、CKLink + T-Head DebugServer を使用）と U-Boot の `fatload` による `boot.sd` 更新手順を文書化。ツールチェーンは軽量版 [host-tools](https://gitee.com/jinghang/host-tools)
+- [adrian-tobar/duos-buildroot-arm](https://gitee.com/adrian-tobar/duos-buildroot-arm) — Duo S 向け SDK V2 の `ap_img` ブランチ：マルチメディア／Bluetooth モジュールと余分なユーザーツールを削ってイメージを縮小し、IPv6 と udhcpc を設定、hostapd/dnsmasq の設定と `S99zz-ap-network` 起動スクリプトを追加して Wi-Fi AP イメージを直接生成する。リポジトリは ARM プラットフォームでのビルドに対応すると述べている
 
 **中国語のチュートリアルと記事（23 件）**
 

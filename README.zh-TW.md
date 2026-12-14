@@ -497,7 +497,7 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 
 ## 11. Gitee 專案與中文教學
 
-**Gitee（19 個）**
+**Gitee（21 個）**
 
 - [tinylab/milkv-buildroot](https://gitee.com/tinylab/milkv-buildroot) — 泰曉社群映像檔的 Buildroot 建置工程
 - [tinylab/duo-buildroot-sdk](https://gitee.com/tinylab/duo-buildroot-sdk) — 官方 V1 SDK 國內映像檔
@@ -518,6 +518,8 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - [openeuler/UniProton](https://gitee.com/openeuler/UniProton) — 含 `demos/milkv-duo` 的大小核範例 · 73★（儲存庫已遷往 AtomGit）
 - [k0059/duo-buildroot-sdk-v2](https://gitee.com/k0059/duo-buildroot-sdk-v2) — SDK V2 的 sg200x-evb 分支
 - [xju_kjc/duo-buildroot-sdk](https://gitee.com/xju_kjc/duo-buildroot-sdk) — V1 SDK 完整映像檔（中/日/英 README）
+- [jinghang/hos](https://gitee.com/jinghang/hos) — HOS：Duo 256M（SG2002）上的裸機最小系統，重用 SDK 的 FSBL/OpenSBI/U-Boot，由 U-Boot 以 FIT 把 S 模式核心載入到 `0x80200000`，序列埠印出 `Hello Hos`；自帶 ST7789V（240×320，SPI2）輪詢驅動與 16×32 點陣字型，文件寫了 JTAG 除錯（把 GP0~GP3 多工成 4-wire JTAG，配 CKLink + T-Head DebugServer）和用 U-Boot `fatload` 更新 `boot.sd` 的流程，工具鏈用精簡版 [host-tools](https://gitee.com/jinghang/host-tools)
+- [adrian-tobar/duos-buildroot-arm](https://gitee.com/adrian-tobar/duos-buildroot-arm) — Duo S 的 SDK V2 分支 `ap_img`：裁掉多媒體/藍牙模組與多餘使用者工具以縮小映像、配置好 IPv6 與 udhcpc，再加入 hostapd/dnsmasq 設定與 `S99zz-ap-network` 開機指令碼，直接產出 Wi-Fi AP 映像；倉庫自述支援在 ARM 平台編譯
 
 **中文教學與文章（23 篇）**
 
