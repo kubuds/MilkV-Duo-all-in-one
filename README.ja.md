@@ -117,7 +117,7 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 - [Fedora 41 ミラーサイト](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/Duo/images/latest/) —— Fedora-V Force が管理、上流に追随して更新
 - [Ubuntu 22.04](https://github.com/ambraglow/milkv-duo-ubuntu) —— イメージビルドスクリプト、Duo 256M 用もビルドできます
 - [Debian / Ubuntu イメージビルダー](https://github.com/logicethos/Milk-V_Duo_Linux2SD) —— 自分でイメージを作るならこれ
-- [Debian 13（trixie、64MB 専用）](https://github.com/dodolia907/milkv-duo-debian) —— 既成イメージと書き込みスクリプト：ION を 0 にして約 63MB の使用可能メモリを確保する代わりに、カメラは使えなくなる
+- [Debian 13（trixie、64MB 専用）](https://github.com/dodolia907/milkv-duo-debian) —— 既成イメージと書き込みスクリプト：v0.2.0 以降は既定でメインライン Linux 6.12 LTS（起動後の使用可能メモリ約 33MB、USB-C は NCM ネットワークアダプタ）、カメラと TPU は使えない。`KERNEL=vendor` でベンダー 5.10 版も生成可能（ION を 0 にして約 63MB 使用可能）
 - [Arch Linux](https://community.milkv.io/t/arch-linux-on-milkv-duo-milkv-duo-arch-linux/329) · [Alpine Linux](https://github.com/cwt/duo-buildroot-sdk/releases/tag/poc1) · [Debian フルイメージ](https://community.milkv.io/t/milkv-duo-duo-debian-full-7z-519m-download/862)
 - [OpenWrt / VizOS](https://github.com/Pillar1989/VizOS) · [Zephyr（サブコア）](https://github.com/kinsamanka/milkv-zephyros) · [Yocto レイヤー](https://github.com/kinsamanka/meta-milkv)
 - [RT-Thread cvitek BSP](https://github.com/RT-Thread/rt-thread/tree/master/bsp/cvitek)（[RISC-V RT-Thread プログラミングガイド](https://riscv-rtthread-programming-manual.readthedocs.io/zh-cn/latest/)） · [ThreadX 移植](https://github.com/saicogn/ThreadX-to-RISC-V64)
@@ -126,13 +126,13 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 
 - [Fedora 41 ミラーサイト](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/Duo256M/images/latest/)
 - [Debian（Fishwaldo / sophgo-sg200x-debian）](https://github.com/Fishwaldo/sophgo-sg200x-debian/releases/tag/v1.4.0) —— 最新 v1.4.0（2024-06-01）、Duo S の eMMC 対応を追加
-- [Debian sid（scpcom / sophgo-sg200x-debian）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— Duo 256M と Duo S の両方をカバー（SD カードと eMMC のイメージ）、現在 v1.9.30（2026-12-04）：v1.9.29（6.12 カーネルを更新し、6.6 / 6.18 カーネルの選択肢を追加、Duo 256M・Duo S・LicheeRV Nano の 3 ボードで RISC-V V 拡張を有効化）を土台に、5.10 カーネルの git ref を a5ca71a に更新、それ以外は変更なし
+- [Debian sid（scpcom / sophgo-sg200x-debian）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— Duo 256M と Duo S の両方をカバー（SD カードと eMMC のイメージ）、現在 v1.9.31（2026-12-15）：カーネルの変更はなく、主に nanokvm-pro 1.2.16・ustreamer・maixcam2 などの addon 更新。v1.9.30（2026-12-04）は 5.10 カーネルの git ref を a5ca71a に更新、v1.9.29（2026-12-04）では 6.6 / 6.18 のカーネル選択肢を追加し Duo 256M・Duo S・LicheeRV Nano の 3 ボードで RISC-V V 拡張を有効化
 - [Ubuntu 22.04](https://github.com/ambraglow/milkv-duo-ubuntu) · [Arch Linux](https://community.milkv.io/t/debian-arch-linux-on-milkv-duo-256m-milkv-duo-256m-debian-arch-linux/1110) · [Alpine Linux](https://github.com/cwt/duo-buildroot-sdk/releases/tag/poc1)
 
 ### Duo S（SG2000）
 
 - [Fedora 41 ミラーサイト](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/DuoS/images/latest/) —— デフォルトのアカウントは `root`、パスワードは `riscv`
-- [Debian（scpcom）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— `root`/`rv` と `debian`/`rv` の 2 組のアカウント、現在 v1.9.30（2026-12-04）
+- [Debian（scpcom）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— `root`/`rv` と `debian`/`rv` の 2 組のアカウント、現在 v1.9.31（2026-12-15）
 - [NuttX（lupyuen）](https://github.com/lupyuen/nuttx-sg2000/releases) —— Duo S で NuttX を動かす既成イメージ
 - [Armbian](https://www.armbian.com/milkv-duos-arm/) · [RISC-V 版](https://www.armbian.com/milkv-duos-riscv/) —— 2026-11-25 の 26.11.3 でコミュニティ支援（CSC）から公式 Standard に昇格：ARM 版と RISC-V 版の 2 種類のイメージ、edge カーネル 7.3.6、Ubuntu 26.04 / Debian 13 Minimal
 
@@ -392,7 +392,7 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 - [ambraglow/milkv-duo-ubuntu](https://github.com/ambraglow/milkv-duo-ubuntu) — Duo Ubuntu · 68★
 - [olivaw448/milkv-duo-s-512mb-debian](https://github.com/olivaw448/milkv-duo-s-512mb-debian) — Duo S 512MB Debian（WiFi/Bluetooth/USB host/カメラ対応）· 11★
 - [eznix86/milkv-duo-s-alpine-linux](https://github.com/eznix86/milkv-duo-s-alpine-linux) — Duo S Alpine · 9★
-- [BiaoZyx/Alpenglow](https://github.com/BiaoZyx/Alpenglow) — Duo S 向け Alpine Linux 移植：公式のカーネル、デバイスツリー、ブートローダーを残し、ユーザー空間を Alpine aarch64（musl）+ apk / OpenRC / wpa_supplicant / Dropbear に置き換える。イメージは v1.1.1 まで公開済み（約 12 MB、`.sha256` チェックサム付き）、rootfs は 768 MB 固定で `all growfs` 一発でオンライン拡張できる。v1.1 以降 `build.sh` は対話式が既定でボードプロファイルの選択が必須（`--list-boards` で一覧、`--board` でプロンプトを省略）· 0★
+- [BiaoZyx/Alpenglow](https://github.com/BiaoZyx/Alpenglow) — Duo S 向け Alpine Linux 移植：公式のカーネル、デバイスツリー、ブートローダーを残し、ユーザー空間を Alpine aarch64（musl）+ apk / OpenRC / wpa_supplicant / Dropbear に置き換える。イメージは v1.1.2 まで公開済み（2026-12-13：起動周りの修正、shell プロンプトの作り直し、zv-shkit の POSIX ツール 8 本を同梱。カーネル変更なしで v1.1.1 からそのまま移行可。約 12 MB、`.sha256` チェックサム付き）、rootfs は 768 MB 固定で `all growfs` 一発でオンライン拡張できる。v1.1 以降 `build.sh` は対話式が既定でボードプロファイルの選択が必須（`--list-boards` で一覧、`--board` でプロンプトを省略）· 0★
 - [hkcfs/alpine-milk-v](https://github.com/hkcfs/alpine-milk-v) — Duo 256M（SG2002）向け Alpine イメージ。Docker でビルドし、RISC-V（C906）版と ARM64（A53）版を同時に生成、Alpine の最新版に自動追従 · 0★
 - [CrocNet/duo-docker-builder](https://github.com/CrocNet/duo-docker-builder) — Docker で Ubuntu イメージをビルド · 9★
 - [logicethos/Milk-V_Duo_Linux2SD](https://github.com/logicethos/Milk-V_Duo_Linux2SD) — ビルドして直接カードに書き込み · 21★
@@ -405,7 +405,7 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 - [beitlab-inc/beitlab-os-milkv-duo-sdk](https://github.com/beitlab-inc/beitlab-os-milkv-duo-sdk) — Duo S 向けのロボティクス用イメージとツールチェーン（MIT、0.4.1）：公式 SDK に 10 個のパッチを当て、C906L の `remoteproc` ドライバ、予約メモリ、DTS フラグメント、ルートファイルシステムの overlay を追加。イメージにはシリアル経由の Wi-Fi 設定ウィザード（J22、115200 8N1）、通常ユーザー `beitlab` と sudo・SSH 公開鍵ログイン、PlatformIO のサンプルを同梱——PC 側で C906 の ELF をクロスコンパイルして転送すると小コアだけが再起動し、Linux と SSH セッションは維持される。0.4.1 の SD イメージはローカルでビルドし Duo S 実機で受け入れ試験済み（2026-11-19）だが、GitHub Release は未公開 · 0★
 - [queenkjuul/milkv-duo-snap](https://github.com/queenkjuul/milkv-duo-snap) — `ubuntu-image classic` で Ubuntu の SD カードを作るための gadget snap。Duo S と Duo 256M それぞれに `-src`（ビルド用）とプリビルドブランチ（`duos` / `duo256m`）があり、YAML で `type: prebuilt` として参照すればそのままカードを作れる。ベースイメージのレシピは同一作者の `milkv-duo-ubuntu` · 0★
 - [slopization/linux-cv181x-sodoport-debian](https://github.com/slopization/linux-cv181x-sodoport-debian) — Duo 256M（SG2002 系、NanoKVM PCIe を含む）向け Linux 7.1 の Debian カーネルパッケージレシピ：カーネル本体は同一作者の `linux-cv181x-sodoport` リポジトリ `cv181x` ブランチ（v7.3 ベース。カメラ、pinctrl、Ethernet、CV1800B のウォッチドッグノード、Wave420L など 8 つのハードウェアコミットをトピックブランチとして積み上げ）、NanoKVM PCIe のボード DTS とウォッチドッグ有効化はソースブランチに載せず `debian/patches` で持つ · 0★
-- [dodolia907/milkv-duo-debian](https://github.com/dodolia907/milkv-duo-debian) — Duo 64MB（CV1800B）向け Debian 13（trixie、riscv64）SD カード作成レシピ：ベンダー SDK は FSBL / OpenSBI / U-Boot と 5.10 カーネルの生成にのみ使い、ルートファイルシステムは `mmdebstrap` で新規に構築、5.10 の defconfig に欠けている systemd 必須項目（cgroups、namespaces、`FHANDLE`、`SIGNALFD` など）をカーネルに追加する；ION は 0 に設定（ベンダー既定では約 26.8MB をカメラ用に確保するが、ここでは全て Linux に回し、使用可能メモリは約 63MB、カメラは使えなくなる）、zram（lz4）と初回起動時に作られる 256MB の swap ファイルを用意；USB-C ポートは NCM のネットワークアダプタとして動作（ボードは `192.168.42.1`、Windows 10 では RNDIS）；v0.1.0（2026-12-13）でビルド済みイメージ（35MB の `.img.xz` と `SHA256SUMS`）を公開し、実機で起動確認済み · 0★
+- [dodolia907/milkv-duo-debian](https://github.com/dodolia907/milkv-duo-debian) — Duo 64MB（CV1800B）向け Debian 13（trixie、riscv64）SD カード作成レシピ：ベンダー SDK は FSBL / OpenSBI / U-Boot の生成にのみ使用。v0.2.0（2026-12-14）以降は既定でメインライン Linux 6.12 LTS（OpenWrt CV18xx パッチに加え、6.18 からバックポートした USB PHY ドライバ、内部 DMA 付き dwc2 ペリフェラルモード、`gpio-leds` のユーザー LED）、ルートファイルシステムは `mmdebstrap` で新規構築し udev / networkd / timesyncd / OpenSSH を外す（Dropbear は接続ごとに起動、busybox の `udhcpd` が USB ネットワークを提供）、起動後のメモリ使用量は約 20MB（使用可能約 33MB）、zram swap を用意；root パスワードは SHA-512 ハッシュ（Debian 既定の yescrypt はこのボードで 1 回の照合に 1 分以上かかる）；USB-C ポートは NCM ネットワークアダプタ（ボードは `192.168.42.1`、Windows 10 では RNDIS）；メインラインカーネルではカメラ / TPU は使えず、スモールコアはベンダー RTOS に任せる；ベンダー 5.10 の系統も維持（`KERNEL=vendor ./build.sh`、ION を 0 にして約 63MB 使用可能、スリム化した rootfs はベンダーカーネルでは未検証）；ビルド済みイメージは約 1.2GB の `.img.xz` + `SHA256SUMS`、実機で起動確認済み · 0★
 
 **RTOS とベアメタル**
 

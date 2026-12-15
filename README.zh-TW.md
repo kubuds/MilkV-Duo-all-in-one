@@ -117,7 +117,7 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - [Fedora 41 映像站](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/Duo/images/latest/) —— Fedora-V Force 維護，跟著上游滾動
 - [Ubuntu 22.04](https://github.com/ambraglow/milkv-duo-ubuntu) —— 映像檔建置腳本，也能編 Duo 256M 的
 - [Debian / Ubuntu 映像檔建置器](https://github.com/logicethos/Milk-V_Duo_Linux2SD) —— 自己出映像檔用這個
-- [Debian 13（trixie，64MB 專用）](https://github.com/dodolia907/milkv-duo-debian) —— 現成映像檔與出卡腳本：ION 歸零換約 63MB 可用記憶體，代價是相機不可用
+- [Debian 13（trixie，64MB 專用）](https://github.com/dodolia907/milkv-duo-debian) —— 現成映像檔與出卡腳本：v0.2.0 起預設主線 Linux 6.12 LTS（開機後約 33MB 可用記憶體，USB-C 當 NCM 網路卡），相機與 TPU 不可用；仍可用 `KERNEL=vendor` 出廠商 5.10 版（ION 歸零，約 63MB 可用）
 - [Arch Linux](https://community.milkv.io/t/arch-linux-on-milkv-duo-milkv-duo-arch-linux/329) · [Alpine Linux](https://github.com/cwt/duo-buildroot-sdk/releases/tag/poc1) · [Debian 完整映像檔](https://community.milkv.io/t/milkv-duo-duo-debian-full-7z-519m-download/862)
 - [OpenWrt / VizOS](https://github.com/Pillar1989/VizOS) · [Zephyr（輔助核）](https://github.com/kinsamanka/milkv-zephyros) · [Yocto 層](https://github.com/kinsamanka/meta-milkv)
 - [RT-Thread cvitek BSP](https://github.com/RT-Thread/rt-thread/tree/master/bsp/cvitek)（[RISC-V RT-Thread 程式設計指南](https://riscv-rtthread-programming-manual.readthedocs.io/zh-cn/latest/)） · [ThreadX 移植](https://github.com/saicogn/ThreadX-to-RISC-V64)
@@ -126,13 +126,13 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 
 - [Fedora 41 映像站](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/Duo256M/images/latest/)
 - [Debian（Fishwaldo / sophgo-sg200x-debian）](https://github.com/Fishwaldo/sophgo-sg200x-debian/releases/tag/v1.4.0) —— 最新 v1.4.0（2024-06-01），新增 Duo S eMMC 支援
-- [Debian sid（scpcom / sophgo-sg200x-debian）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— 同時涵蓋 Duo 256M 與 Duo S（SD 卡與 eMMC 映像檔），目前 v1.9.30（2026-12-04）：在 v1.9.29（6.12 核心更新提交、新增 6.6 / 6.18 可選核心、Duo 256M、Duo S 與 LicheeRV Nano 三個板型啟用 RISC-V V 擴充）的基礎上，把 5.10 核心的 git ref 升到 a5ca71a，其餘未變
+- [Debian sid（scpcom / sophgo-sg200x-debian）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— 同時涵蓋 Duo 256M 與 Duo S（SD 卡與 eMMC 映像檔），目前 v1.9.31（2026-12-15）：核心未動，主要是 nanokvm-pro 1.2.16、ustreamer、maixcam2 等 addon 更新；v1.9.30（2026-12-04）把 5.10 核心的 git ref 升到 a5ca71a，v1.9.29（2026-12-04）起新增 6.6 / 6.18 可選核心，並在 Duo 256M、Duo S 與 LicheeRV Nano 三個板型啟用 RISC-V V 擴充
 - [Ubuntu 22.04](https://github.com/ambraglow/milkv-duo-ubuntu) · [Arch Linux](https://community.milkv.io/t/debian-arch-linux-on-milkv-duo-256m-milkv-duo-256m-debian-arch-linux/1110) · [Alpine Linux](https://github.com/cwt/duo-buildroot-sdk/releases/tag/poc1)
 
 ### Duo S（SG2000）
 
 - [Fedora 41 映像站](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/DuoS/images/latest/) —— 預設帳號 `root` / 密碼 `riscv`
-- [Debian（scpcom）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— `root`/`rv` 與 `debian`/`rv` 兩套帳號；目前 v1.9.30（2026-12-04）
+- [Debian（scpcom）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— `root`/`rv` 與 `debian`/`rv` 兩套帳號；目前 v1.9.31（2026-12-15）
 - [NuttX（lupyuen）](https://github.com/lupyuen/nuttx-sg2000/releases) —— 在 Duo S 上跑 NuttX 的現成映像檔
 - [Armbian](https://www.armbian.com/milkv-duos-arm/) · [RISC-V 版](https://www.armbian.com/milkv-duos-riscv/) —— 2026-11-25 的 26.11.3 起從社群支援（CSC）升為官方 Standard：ARM 與 RISC-V 兩套映像檔，edge 核心 7.3.6，Ubuntu 26.04 / Debian 13 Minimal
 
@@ -392,7 +392,7 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - [ambraglow/milkv-duo-ubuntu](https://github.com/ambraglow/milkv-duo-ubuntu) — Duo Ubuntu · 68★
 - [olivaw448/milkv-duo-s-512mb-debian](https://github.com/olivaw448/milkv-duo-s-512mb-debian) — Duo S 512MB Debian（含 WiFi/藍牙/USB host/攝影機）· 11★
 - [eznix86/milkv-duo-s-alpine-linux](https://github.com/eznix86/milkv-duo-s-alpine-linux) — Duo S Alpine · 9★
-- [BiaoZyx/Alpenglow](https://github.com/BiaoZyx/Alpenglow) — Duo S 的 Alpine Linux 移植：保留官方核心、裝置樹與引導器，使用者空間換成 Alpine aarch64（musl）+ apk / OpenRC / wpa_supplicant / Dropbear；映像檔已發到 v1.1.1（約 12 MB，附 `.sha256` 校驗檔），根檔案系統固定 768 MB、擴容用 `all growfs` 一條命令線上完成；v1.1 起 `build.sh` 預設互動式、必須選板型（`--list-boards` 列出，`--board` 跳過）· 0★
+- [BiaoZyx/Alpenglow](https://github.com/BiaoZyx/Alpenglow) — Duo S 的 Alpine Linux 移植：保留官方核心、裝置樹與引導器，使用者空間換成 Alpine aarch64（musl）+ apk / OpenRC / wpa_supplicant / Dropbear；映像檔已發到 v1.1.2（2026-12-13：開機修復、shell 提示符重做、內建 zv-shkit 的 8 個 POSIX 工具；無核心改動，可從 v1.1.1 直接升；約 12 MB，附 `.sha256` 校驗檔），根檔案系統固定 768 MB、擴容用 `all growfs` 一條命令線上完成；v1.1 起 `build.sh` 預設互動式、必須選板型（`--list-boards` 列出，`--board` 跳過）· 0★
 - [hkcfs/alpine-milk-v](https://github.com/hkcfs/alpine-milk-v) — Duo 256M（SG2002）的 Alpine 映像：Docker 建置，一次產出 RISC-V（C906）與 ARM64（A53）兩版，自動跟隨 Alpine 最新版本 · 0★
 - [CrocNet/duo-docker-builder](https://github.com/CrocNet/duo-docker-builder) — Docker 建置 Ubuntu 映像檔 · 9★
 - [logicethos/Milk-V_Duo_Linux2SD](https://github.com/logicethos/Milk-V_Duo_Linux2SD) — 建置並直接寫卡 · 21★
@@ -405,7 +405,7 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - [beitlab-inc/beitlab-os-milkv-duo-sdk](https://github.com/beitlab-inc/beitlab-os-milkv-duo-sdk) — Duo S 的機器人映像與工具鏈（MIT，0.4.1）：在官方 SDK 上打 10 個補丁，補上 C906L 的 `remoteproc` 驅動、保留記憶體與 DTS 片段、根檔案系統 overlay；映像內建序列埠配網精靈（J22，115200 8N1）、一般使用者 `beitlab` + sudo + SSH 公鑰登入，並附 PlatformIO 範例——PC 端把 C906 ELF 傳上去後只重啟小核，Linux 與 SSH 連線不斷；0.4.1 的 SD 映像已在本地建置並在 Duo S 上跑過驗收（2026-11-19），GitHub Release 尚未發布 · 0★
 - [queenkjuul/milkv-duo-snap](https://github.com/queenkjuul/milkv-duo-snap) — 用 `ubuntu-image classic` 產生 Ubuntu 記憶卡的 gadget snap：Duo S 與 Duo 256M 各有一套 `-src`（建置用）與預建分支（`duos` / `duo256m`，在 YAML 裡以 `type: prebuilt` 引用即可直接產卡），底包是同作者的 `milkv-duo-ubuntu` · 0★
 - [slopization/linux-cv181x-sodoport-debian](https://github.com/slopization/linux-cv181x-sodoport-debian) — Duo 256M（SG2002 家族，含 NanoKVM PCIe）的 Linux 7.1 Debian 核心打包配方：核心原始碼在同作者的 `linux-cv181x-sodoport` 倉庫 `cv181x` 分支（基於 v7.3，相機、pinctrl、乙太網路、CV1800B 看門狗節點與 Wave420L 等八個硬體提交按主題分支堆疊），NanoKVM PCIe 的板級裝置樹與看門狗啟用不進原始碼分支、改由 `debian/patches` 攜帶 · 0★
-- [dodolia907/milkv-duo-debian](https://github.com/dodolia907/milkv-duo-debian) — Duo 64MB（CV1800B）的 Debian 13（trixie，riscv64）出卡配方：廠商 SDK 只用來出 FSBL / OpenSBI / U-Boot 與 5.10 核心，根檔案系統交給 `mmdebstrap` 現裝，並把 5.10 defconfig 裡缺的 systemd 相依項目（cgroups、namespaces、`FHANDLE`、`SIGNALFD` 等）補進核心；ION 設為 0（廠商預設留約 26.8MB 給相機，這裡全讓給 Linux，可用記憶體約 63MB，相機隨之不可用），配 zram（lz4）與首次開機建立的 256MB swap 檔案；USB-C 埠當 NCM 網路卡用（板子 `192.168.42.1`，Windows 10 用 RNDIS）；v0.1.0（2026-12-13）已發預建映像檔（35MB `.img.xz` + `SHA256SUMS`），真機驗過開機 · 0★
+- [dodolia907/milkv-duo-debian](https://github.com/dodolia907/milkv-duo-debian) — Duo 64MB（CV1800B）的 Debian 13（trixie，riscv64）出卡配方：廠商 SDK 只用來出 FSBL / OpenSBI / U-Boot；v0.2.0（2026-12-14）起預設主線 Linux 6.12 LTS（OpenWrt CV18xx 補丁 + 從 6.18 回合的 USB PHY 驅動、dwc2 外設模式與內部 DMA、`gpio-leds` 使用者 LED），根檔案系統 `mmdebstrap` 現裝並去掉 udev / networkd / timesyncd / OpenSSH（Dropbear 按連線啟動，busybox `udhcpd` 供 USB 網路），開機後約 20MB 佔用、約 33MB 可用，配 zram swap；root 密碼用 SHA-512 雜湊（預設 yescrypt 在這塊板上校驗一次要一分多鐘）；USB-C 埠當 NCM 網路卡（板子 `192.168.42.1`，Windows 10 用 RNDIS）；主線核心下相機 / TPU 不可用、小核留給廠商 RTOS；廠商 5.10 路線保留（`KERNEL=vendor ./build.sh`，ION 歸零約 63MB 可用，精簡後的根檔案系統未在 vendor 核心下驗證）；預建映像檔約 1.2GB `.img.xz` + `SHA256SUMS`，真機驗過開機 · 0★
 
 **RTOS 與裸機**
 
