@@ -126,13 +126,13 @@ The official download page has a [third-party image table](https://milkv.io/docs
 
 - [Fedora 41 image mirror](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/Duo256M/images/latest/)
 - [Debian (Fishwaldo / sophgo-sg200x-debian)](https://github.com/Fishwaldo/sophgo-sg200x-debian/releases/tag/v1.4.0) — latest v1.4.0 (2024-06-01), which adds eMMC support for the Duo S
-- [Debian sid (scpcom / sophgo-sg200x-debian)](https://github.com/scpcom/sophgo-sg200x-debian/releases) — covers the Duo 256M as well as the Duo S (SD-card and eMMC images); current v1.9.31 (2026-12-15): no kernel changes, mainly addon updates (nanokvm-pro 1.2.16, ustreamer, maixcam2); v1.9.30 (2026-12-04) bumped the 5.10 kernel git ref to a5ca71a, and v1.9.29 (2026-12-04) added the 6.6 / 6.18 kernel options and enabled the RISC-V V extension on the Duo 256M, Duo S and LicheeRV Nano
+- [Debian sid (scpcom / sophgo-sg200x-debian)](https://github.com/scpcom/sophgo-sg200x-debian/releases) — covers the Duo 256M as well as the Duo S (SD-card and eMMC images); current v1.9.32 (2026-12-19): no kernel changes, PiKVM's kvmd updated to v4.234 and ustreamer to v6.67, BSP version 1.0.90, plus a nanokvm-pro variant of kvmd; v1.9.31 (2026-12-15) updated addons (nanokvm-pro 1.2.16, ustreamer, maixcam2); v1.9.30 (2026-12-04) bumped the 5.10 kernel git ref to a5ca71a, and v1.9.29 (2026-12-04) added the 6.6 / 6.18 kernel options and enabled the RISC-V V extension on the Duo 256M, Duo S and LicheeRV Nano
 - [Ubuntu 22.04](https://github.com/ambraglow/milkv-duo-ubuntu) · [Arch Linux](https://community.milkv.io/t/debian-arch-linux-on-milkv-duo-256m-milkv-duo-256m-debian-arch-linux/1110) · [Alpine Linux](https://github.com/cwt/duo-buildroot-sdk/releases/tag/poc1)
 
 ### Duo S (SG2000)
 
 - [Fedora 41 image mirror](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/DuoS/images/latest/) — default account `root` / password `riscv`
-- [Debian (scpcom)](https://github.com/scpcom/sophgo-sg200x-debian/releases) — two account sets, `root`/`rv` and `debian`/`rv`; current v1.9.31 (2026-12-15)
+- [Debian (scpcom)](https://github.com/scpcom/sophgo-sg200x-debian/releases) — two account sets, `root`/`rv` and `debian`/`rv`; current v1.9.32 (2026-12-19)
 - [NuttX (lupyuen)](https://github.com/lupyuen/nuttx-sg2000/releases) — ready-made images for running NuttX on the Duo S
 - [Armbian](https://www.armbian.com/milkv-duos-arm/) · [RISC-V version](https://www.armbian.com/milkv-duos-riscv/) — promoted from community (CSC) to official Standard support in 26.11.3 on 2026-11-25: separate ARM and RISC-V images on the edge 7.3.6 kernel, Ubuntu 26.04 / Debian 13 Minimal
 

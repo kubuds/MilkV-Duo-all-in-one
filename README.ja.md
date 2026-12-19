@@ -126,13 +126,13 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 
 - [Fedora 41 ミラーサイト](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/Duo256M/images/latest/)
 - [Debian（Fishwaldo / sophgo-sg200x-debian）](https://github.com/Fishwaldo/sophgo-sg200x-debian/releases/tag/v1.4.0) —— 最新 v1.4.0（2024-06-01）、Duo S の eMMC 対応を追加
-- [Debian sid（scpcom / sophgo-sg200x-debian）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— Duo 256M と Duo S の両方をカバー（SD カードと eMMC のイメージ）、現在 v1.9.31（2026-12-15）：カーネルの変更はなく、主に nanokvm-pro 1.2.16・ustreamer・maixcam2 などの addon 更新。v1.9.30（2026-12-04）は 5.10 カーネルの git ref を a5ca71a に更新、v1.9.29（2026-12-04）では 6.6 / 6.18 のカーネル選択肢を追加し Duo 256M・Duo S・LicheeRV Nano の 3 ボードで RISC-V V 拡張を有効化
+- [Debian sid（scpcom / sophgo-sg200x-debian）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— Duo 256M と Duo S の両方をカバー（SD カードと eMMC のイメージ）、現在 v1.9.32（2026-12-19）：カーネルの変更はなく、PiKVM の kvmd を v4.234、ustreamer を v6.67 に更新、BSP バージョン 1.0.90、nanokvm-pro 向け kvmd バリアントも追加。v1.9.31（2026-12-15）は nanokvm-pro 1.2.16・ustreamer・maixcam2 などの addon を更新、v1.9.30（2026-12-04）は 5.10 カーネルの git ref を a5ca71a に更新、v1.9.29（2026-12-04）では 6.6 / 6.18 のカーネル選択肢を追加し Duo 256M・Duo S・LicheeRV Nano の 3 ボードで RISC-V V 拡張を有効化
 - [Ubuntu 22.04](https://github.com/ambraglow/milkv-duo-ubuntu) · [Arch Linux](https://community.milkv.io/t/debian-arch-linux-on-milkv-duo-256m-milkv-duo-256m-debian-arch-linux/1110) · [Alpine Linux](https://github.com/cwt/duo-buildroot-sdk/releases/tag/poc1)
 
 ### Duo S（SG2000）
 
 - [Fedora 41 ミラーサイト](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/DuoS/images/latest/) —— デフォルトのアカウントは `root`、パスワードは `riscv`
-- [Debian（scpcom）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— `root`/`rv` と `debian`/`rv` の 2 組のアカウント、現在 v1.9.31（2026-12-15）
+- [Debian（scpcom）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— `root`/`rv` と `debian`/`rv` の 2 組のアカウント、現在 v1.9.32（2026-12-19）
 - [NuttX（lupyuen）](https://github.com/lupyuen/nuttx-sg2000/releases) —— Duo S で NuttX を動かす既成イメージ
 - [Armbian](https://www.armbian.com/milkv-duos-arm/) · [RISC-V 版](https://www.armbian.com/milkv-duos-riscv/) —— 2026-11-25 の 26.11.3 でコミュニティ支援（CSC）から公式 Standard に昇格：ARM 版と RISC-V 版の 2 種類のイメージ、edge カーネル 7.3.6、Ubuntu 26.04 / Debian 13 Minimal
 
