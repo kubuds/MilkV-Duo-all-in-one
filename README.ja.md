@@ -126,13 +126,13 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 
 - [Fedora 41 ミラーサイト](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/Duo256M/images/latest/)
 - [Debian（Fishwaldo / sophgo-sg200x-debian）](https://github.com/Fishwaldo/sophgo-sg200x-debian/releases/tag/v1.4.0) —— 最新 v1.4.0（2024-06-01）、Duo S の eMMC 対応を追加
-- [Debian sid（scpcom / sophgo-sg200x-debian）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— Duo 256M と Duo S の両方をカバー（SD カードと eMMC のイメージ）、現在 v1.9.32（2026-12-19）：カーネルの変更はなく、PiKVM の kvmd を v4.234、ustreamer を v6.67 に更新、BSP バージョン 1.0.90、nanokvm-pro 向け kvmd バリアントも追加。v1.9.31（2026-12-15）は nanokvm-pro 1.2.16・ustreamer・maixcam2 などの addon を更新、v1.9.30（2026-12-04）は 5.10 カーネルの git ref を a5ca71a に更新、v1.9.29（2026-12-04）では 6.6 / 6.18 のカーネル選択肢を追加し Duo 256M・Duo S・LicheeRV Nano の 3 ボードで RISC-V V 拡張を有効化
+- [Debian sid（scpcom / sophgo-sg200x-debian）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— Duo 256M と Duo S の両方をカバー（SD カードと eMMC のイメージ）、現在 v1.9.33（2026-12-20）：カーネルの変更はなく、python3 addon に python3-installer を追加、ax620e ファミリ（MaixCAM2 / NanoKVM Pro）の BSP を 35562d8 に更新。v1.9.32（2026-12-19）はカーネルの変更がなく、PiKVM の kvmd を v4.234、ustreamer を v6.67 に更新、BSP バージョン 1.0.90、nanokvm-pro 向け kvmd バリアントも追加。v1.9.31（2026-12-15）は nanokvm-pro 1.2.16・ustreamer・maixcam2 などの addon を更新、v1.9.30（2026-12-04）は 5.10 カーネルの git ref を a5ca71a に更新、v1.9.29（2026-12-04）では 6.6 / 6.18 のカーネル選択肢を追加し Duo 256M・Duo S・LicheeRV Nano の 3 ボードで RISC-V V 拡張を有効化
 - [Ubuntu 22.04](https://github.com/ambraglow/milkv-duo-ubuntu) · [Arch Linux](https://community.milkv.io/t/debian-arch-linux-on-milkv-duo-256m-milkv-duo-256m-debian-arch-linux/1110) · [Alpine Linux](https://github.com/cwt/duo-buildroot-sdk/releases/tag/poc1)
 
 ### Duo S（SG2000）
 
 - [Fedora 41 ミラーサイト](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/DuoS/images/latest/) —— デフォルトのアカウントは `root`、パスワードは `riscv`
-- [Debian（scpcom）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— `root`/`rv` と `debian`/`rv` の 2 組のアカウント、現在 v1.9.32（2026-12-19）
+- [Debian（scpcom）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— `root`/`rv` と `debian`/`rv` の 2 組のアカウント、現在 v1.9.33（2026-12-20）
 - [NuttX（lupyuen）](https://github.com/lupyuen/nuttx-sg2000/releases) —— Duo S で NuttX を動かす既成イメージ
 - [Armbian](https://www.armbian.com/milkv-duos-arm/) · [RISC-V 版](https://www.armbian.com/milkv-duos-riscv/) —— 2026-11-25 の 26.11.3 でコミュニティ支援（CSC）から公式 Standard に昇格：ARM 版と RISC-V 版の 2 種類のイメージ、edge カーネル 7.3.6、Ubuntu 26.04 / Debian 13 Minimal
 
@@ -437,7 +437,6 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 - [kitnerboy/milkv-duo-buildroot](https://github.com/kitnerboy/milkv-duo-buildroot) — メインライン流の Buildroot BSP
 - [jorgencorrea/milkv-duos-v2](https://github.com/jorgencorrea/milkv-duos-v2) — SDK V2 に Arduino サポートを戻す取り組み：v1 の `arduino` ブランチにあった `cvitek_remoteproc` ドライバ、予約メモリ領域と `c906l_rproc` デバイスツリーノード、`burnd` デーモンを 3 本の `git am` 用パッチにまとめたもの。Duo S の実機で SSH・シリアル・スケッチ転送まで確認済み、pinpong 対応は進行中 · 0★
 - [prejudicing/triton2tpu](https://github.com/prejudicing/triton2tpu) — Triton2TPU（v0.2.0rc1）：対応する静的 Triton プログラムを CV181X / Duo S 向け展開パッケージへコンパイルする C++/MLIR コンパイラ。Python フロントエンドが TTIR、呼び出し契約、凍結重みを出力し、C++/MLIR が SSA、メモリアクセス、Mask、ループ、リダクションを解析して Top IR を生成、公式 TPU-MLIR バックエンドで BF16 `.cvimodel` を出力します（ONNX インポート不要）。適応済み Triton ResNet18 は実機検証済みで、2026-12-05 には 1000 枚の実機比較で公式 ONNX 経路と Top-1 57.4%、予測一致率 99.8% を確認。TTIR/Top/TPU/バックエンド IR とビルドログを保持 · 0★
-- [Muhammad-Yunus/TPU_Model_Optimizer](https://github.com/Muhammad-Yunus/TPU_Model_Optimizer) — ブラウザベース（React 19 + TypeScript）の YOLO 量子化・展開スタジオ：ONNX protobuf を直接デコードし、層ごとの INT8 scale/zeroPoint、SQNR、コサイン類似度を計算、onnxruntime-web で FP32 と INT8 の検出枠を並べて比較、Duo S 512MB と reCamera 128MB の SRAM/ION 上限に対して混合精度 `qtable` を検証（20 dB 未満の検出ヘッドは自動で BF16 に昇格）し、最後に実行可能な TPU-MLIR + TDL-SDK Docker キット（`compile_tpumlir.sh`、C++ `cvi_tdl`、Python `tpu_runtime` のサンプル）を出力 · 0★
 
 **ドライバとペリフェラル**
 
