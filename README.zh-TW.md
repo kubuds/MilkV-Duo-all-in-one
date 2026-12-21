@@ -126,13 +126,13 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 
 - [Fedora 41 映像站](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/Duo256M/images/latest/)
 - [Debian（Fishwaldo / sophgo-sg200x-debian）](https://github.com/Fishwaldo/sophgo-sg200x-debian/releases/tag/v1.4.0) —— 最新 v1.4.0（2024-06-01），新增 Duo S eMMC 支援
-- [Debian sid（scpcom / sophgo-sg200x-debian）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— 同時涵蓋 Duo 256M 與 Duo S（SD 卡與 eMMC 映像檔），目前 v1.9.32（2026-12-19）：核心未動，PiKVM 的 kvmd 升到 v4.234、ustreamer 升到 v6.67，BSP 版本 1.0.90，並新增 nanokvm-pro 的 kvmd 變體；v1.9.31（2026-12-15）更新 nanokvm-pro 1.2.16、ustreamer、maixcam2 等 addon；v1.9.30（2026-12-04）把 5.10 核心的 git ref 升到 a5ca71a，v1.9.29（2026-12-04）起新增 6.6 / 6.18 可選核心，並在 Duo 256M、Duo S 與 LicheeRV Nano 三個板型啟用 RISC-V V 擴充
+- [Debian sid（scpcom / sophgo-sg200x-debian）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— 同時涵蓋 Duo 256M 與 Duo S（SD 卡與 eMMC 映像檔），目前 v1.9.33（2026-12-20）：核心未動，python3 addon 補上 python3-installer，ax620e 家族（MaixCAM2 / NanoKVM Pro）的 BSP 升到 35562d8；v1.9.32（2026-12-19）：核心未動，PiKVM 的 kvmd 升到 v4.234、ustreamer 升到 v6.67，BSP 版本 1.0.90，並新增 nanokvm-pro 的 kvmd 變體；v1.9.31（2026-12-15）更新 nanokvm-pro 1.2.16、ustreamer、maixcam2 等 addon；v1.9.30（2026-12-04）把 5.10 核心的 git ref 升到 a5ca71a，v1.9.29（2026-12-04）起新增 6.6 / 6.18 可選核心，並在 Duo 256M、Duo S 與 LicheeRV Nano 三個板型啟用 RISC-V V 擴充
 - [Ubuntu 22.04](https://github.com/ambraglow/milkv-duo-ubuntu) · [Arch Linux](https://community.milkv.io/t/debian-arch-linux-on-milkv-duo-256m-milkv-duo-256m-debian-arch-linux/1110) · [Alpine Linux](https://github.com/cwt/duo-buildroot-sdk/releases/tag/poc1)
 
 ### Duo S（SG2000）
 
 - [Fedora 41 映像站](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/DuoS/images/latest/) —— 預設帳號 `root` / 密碼 `riscv`
-- [Debian（scpcom）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— `root`/`rv` 與 `debian`/`rv` 兩套帳號；目前 v1.9.32（2026-12-19）
+- [Debian（scpcom）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— `root`/`rv` 與 `debian`/`rv` 兩套帳號；目前 v1.9.33（2026-12-20）
 - [NuttX（lupyuen）](https://github.com/lupyuen/nuttx-sg2000/releases) —— 在 Duo S 上跑 NuttX 的現成映像檔
 - [Armbian](https://www.armbian.com/milkv-duos-arm/) · [RISC-V 版](https://www.armbian.com/milkv-duos-riscv/) —— 2026-11-25 的 26.11.3 起從社群支援（CSC）升為官方 Standard：ARM 與 RISC-V 兩套映像檔，edge 核心 7.3.6，Ubuntu 26.04 / Debian 13 Minimal
 
@@ -437,7 +437,6 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 - [kitnerboy/milkv-duo-buildroot](https://github.com/kitnerboy/milkv-duo-buildroot) — 主線風格 Buildroot BSP
 - [jorgencorrea/milkv-duos-v2](https://github.com/jorgencorrea/milkv-duos-v2) — 把 Arduino 支援補回 SDK V2：v1 的 `arduino` 分支缺的就是 `cvitek_remoteproc` 驅動、保留記憶體與 `c906l_rproc` 裝置樹節點、`burnd` 守護行程，這裡做成 3 個可用 `git am` 套用的 patch，已在 Duo S 實機驗證 SSH / 序列埠 / sketch 上傳；pinpong 適配仍在進行 · 0★
 - [prejudicing/triton2tpu](https://github.com/prejudicing/triton2tpu) — Triton2TPU（v0.2.0rc1）：把受支援的靜態 Triton 程式編譯到 CV181X / Duo S 的 C++/MLIR 編譯器——Python 前端匯出 TTIR、呼叫契約與凍結權重，C++/MLIR 做 SSA、記憶體索引、Mask、迴圈與歸約分析後產生 Top IR，再重用官方 TPU-MLIR 後端輸出 BF16 `.cvimodel`，不經過 ONNX 匯入；已完成適配後的 Triton ResNet18 實機驗證，2026-12-05 用 1000 張實機對照把官方 ONNX 與自研路線的 Top-1（均 57.4%）與預測一致率（99.8%）跑通，附 TTIR/Top/TPU/後端 IR 與編譯日誌 · 0★
-- [Muhammad-Yunus/TPU_Model_Optimizer](https://github.com/Muhammad-Yunus/TPU_Model_Optimizer) — 瀏覽器端（React 19 + TypeScript）的 YOLO 量化與部署工作台：直接解碼 ONNX protobuf、計算每層 INT8 的 scale/zeroPoint、SQNR 與餘弦相似度，用 onnxruntime-web 在頁面上並排跑 FP32 / INT8 偵測框，按 Duo S 512MB 與 reCamera 128MB 的 SRAM/ION 上限校核混合精度 `qtable`（低於 20 dB 的偵測頭自動提 BF16），最後匯出可執行的 TPU-MLIR + TDL-SDK Docker 套件（`compile_tpumlir.sh`、C++ `cvi_tdl` 與 Python `tpu_runtime` 範例） · 0★
 
 **驅動程式與週邊**
 
