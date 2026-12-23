@@ -488,12 +488,14 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 - [lspecian/milkv-duo-experimentations](https://github.com/lspecian/milkv-duo-experimentations) — Duo（CV1800B、64 MB）で空の SD カードから SSH までを実際に通した記録と実験集：Rust 標準ライブラリだけの Prometheus メトリクスパネル `duo-metrics`（CPU 温度・メモリ・top・室温センサー・FreeRTOS、`:8080`）、Linux と FreeRTOS サブコアの mailbox ツール `duo-mbox`、RVV 0.7.1 ベクトルテスト `duo-vector`、さらに SPI 接続の microSD をテープに見立てたテープドライブエミュレータ——FreeRTOS コアがドライブ、Linux 上の Rust ホストが仮想テープライブラリ（SIMH `.tap` 形式、ターミナルとブラウザの 2 フロントエンド）；Rust ツールはすべて `cargo build --release` で `riscv64gc-unknown-linux-musl` にクロスコンパイルでき、`fip/` には SDK の FreeRTOS を順番に `git am` するパッチを収録（ベンダーの `fip.bin` は同梱されないため、公開 SDK v1.1.4 から自分で再構築する）；コードは MIT · 0★
 - [TechnoTUT/dmx-gateway](https://github.com/TechnoTUT/dmx-gateway) — Duo（CV1800B、64 MB）向け Art-Net → DMX512 ゲートウェイの試作：`artnet2dmx` は UDP 6454 で Art-Net を受け、UART2（`/dev/ttyS2`）と LTC485CN8 トランシーバを介して DMX512 フレームを出す。`make test` の疑似端末テスト 7 件が通り、riscv64 にクロスビルドして Duo 上で起動とエラー経路を確認済み；配線と BOM はデータシートに沿って設計したが基板は未実装・未検証、UART2 のピン多重化と実機での DMX タイミングも未計測（Duo の UART クロックでは 250000 ボーを正確に出せない、`docs/design.md` 参照）。「設計 + 動作するソフトウェア」であって完成品ではない；MIT · 0★
 - [weilinfox/a7r5-milkv-duo-bridge](https://github.com/weilinfox/a7r5-milkv-duo-bridge) — Duo（CV1800B / Duo 256M）で Sony A7R V カメラをオフライン起動し読み取り専用バックアップを行うキット：40 ピンヘッダから 1.8V レベルの絶縁回路を経てカメラの Multi 15 ピンシリアルに接続し BootROM のシリアル RAM 注入を行い、USB Host はカメラ側面の USB Type-C（ビルドで Multi 前列 USB 2.0 に切替可能）に接続して 480 Mbps Fastboot を実行する。起動時の自動実行は既定で読み取り専用、転送後にページキャッシュを破棄して冷再読み込みし SHA-256 + SHA-512 のダブルハッシュを再計算して `SHA256SUMS.txt` / `SHA512SUMS.txt` を保存、青 LED の点滅パターンで状態を通知する。`uart-boot`（Linux 側 + C906 サブコアの精密タイミング）、`usb-fastboot`（ホスト側の純 C ツール）、`camera-payload`（AArch64 ベアメタルペイロード `fastboot.bin`、約 24.8 KiB）、`system`（Buildroot 自動起動とワンショット SSH デプロイ）の 4 部構成で、ホスト単体テスト 4,338 件付き。32 ビット BootROM アンロックコードは同梱されず上流リポジトリから自分で入力する；ホスト側 MIT、ペイロード GPL-2.0-only · 0★
+- [chuckyemsys/duos-eldercare-ai](https://github.com/chuckyemsys/duos-eldercare-ai) — Duo S で動かす高齢者向け睡眠ラジオ兼 Gemini 音声コンパニオン（タイ語 / 英語）：Debian 13 上で Flask の Web UI（:8080）と systemd サービスを動かし、PulseAudio 17 経由で Bluetooth A2DP のスピーカーからオフライン MP3 や YouTube 音声を再生、30 分〜6 時間のフェードアウト付きスリープタイマーを備える。README には実機で検証した 4 つの罠と対処を記載——Debian 13 の PipeWire は C906 で RVV 1.0 命令を発して SIGILL（PulseAudio に変更）、AIC8800 のデバッグログがシリアルを埋め尽くし SBC Bitpool が 2 で固定（静かにすると 53 に戻る）、journald が RAM の 30% を消費（約 9 MB に削減）、内蔵マイクは HFP で 0 バイト（USB マイクを使う）。MIT · 0★
 
 **ハードウェアとケース**
 
 - [iyegoroff/milkv-duo-s-case](https://github.com/iyegoroff/milkv-duo-s-case) — Duo S のパラメトリック 3D プリントケース · 12★
 - [pauleffect90/MilkVDuoKicad](https://github.com/pauleffect90/MilkVDuoKicad) — KiCad のシンボルとフットプリント · 4★
 - [Tosainu/milkv-duo-iob](https://github.com/Tosainu/milkv-duo-iob) — IO 拡張ボードの設計ファイル
+- [ambraglow/milkv-pi-template](https://github.com/ambraglow/milkv-pi-template) — Milk-V Duo 向けラズベリー Pi Zero HAT サイズの KiCad テンプレート：Duo の回路図シンボルとフットプリント（`MilkV_Duo.kicad_sym` / `MilkV_Duo.pretty`）に、Pi Zero v1.3 HAT の取り付け穴に合わせたキャリア基板のプロジェクトを同梱 · 0★
 
 ---
 

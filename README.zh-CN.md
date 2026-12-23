@@ -488,12 +488,14 @@ Duo S 那两个是**同一个商品的两个 SKU**（`id` 相同、`skuId` 不�
 - [lspecian/milkv-duo-experimentations](https://github.com/lspecian/milkv-duo-experimentations) — Duo（CV1800B，64 MB）从空 SD 卡到 SSH 的实操记录与实验集：Rust 标准库写的 Prometheus 指标面板 `duo-metrics`（CPU 温度/内存/top 等，`:8080`）、Linux 与 FreeRTOS 小核的 mailbox 工具 `duo-mbox`、RVV 0.7.1 向量测试 `duo-vector`，以及把 SPI microSD 当磁带的磁带机模拟器——FreeRTOS 核当驱动器、Linux 上的 Rust 主机当磁带库（SIMH `.tap` 格式，终端与浏览器两个前端）；所有 Rust 工具 `cargo build --release` 交叉编译到 `riscv64gc-unknown-linux-musl`，`fip/` 是按顺序 `git am` 的 SDK FreeRTOS 补丁（仓库不带厂商 `fip.bin`，需用公开 SDK v1.1.4 自行重建）；代码 MIT · 0★
 - [TechnoTUT/dmx-gateway](https://github.com/TechnoTUT/dmx-gateway) — Duo（CV1800B，64 MB）的 Art-Net → DMX512 网关原型：`artnet2dmx` 从 UDP 6454 收 Art-Net，经 UART2（`/dev/ttyS2`）与 LTC485CN8 收发器输出 DMX512 帧，`make test` 的 7 项伪终端测试通过、已交叉编译 riscv64 并在 Duo 上跑过启动与错误路径；接线/BOM 按数据手册设计但尚未搭板验证，UART2 引脚复用与实机 DMX 时序未测（Duo 的 UART 时钟凑不出精确 250000 波特率，见 `docs/design.md`），属「设计 + 可用软件」、非成品；MIT · 0★
 - [weilinfox/a7r5-milkv-duo-bridge](https://github.com/weilinfox/a7r5-milkv-duo-bridge) — Duo（CV1800B / Duo 256M）配 Sony A7R V 相机的脱机引导与只读备份套件：40-pin 排针经 1.8V 电平隔离接相机 Multi 15 针串口做 BootROM 串口 RAM 注入，USB Host 接相机侧面 Type-C（可编译切回 Multi 前排 USB 2.0）跑 480 Mbps Fastboot；开机自启动默认只读，传完清页缓存冷重读复算 SHA-256 + SHA-512 双哈希并落 `SHA256SUMS.txt` / `SHA512SUMS.txt`，蓝灯用闪烁码报状态。分 `uart-boot`（Linux 大核 + C906 小核精确时序）、`usb-fastboot`（宿主侧纯 C 工具）、`camera-payload`（AArch64 裸机载荷 `fastboot.bin`，约 24.8 KiB）与 `system`（Buildroot 自启动与一键 SSH 部署）四块，附 4,338 项主机单测；32 位 BootROM 解锁码不内置、需按上游仓库自填；主机侧 MIT，载荷 GPL-2.0-only · 0★
+- [chuckyemsys/duos-eldercare-ai](https://github.com/chuckyemsys/duos-eldercare-ai) — Duo S 上的助老睡眠收音机与 Gemini 语音伴侣（泰语 / 英语）：Debian 13 上跑 Flask 网页（:8080）与 systemd 服务，经 PulseAudio 17 走蓝牙 A2DP 播放离线 MP3 或 YouTube 音频，带 30 分钟到 6 小时渐弱睡眠定时；README 记了四个实测坑与修法——Debian 13 的 PipeWire 在 C906 上发 RVV 1.0 指令 SIGILL（换 PulseAudio）、AIC8800 调试日志刷爆串口导致 SBC Bitpool 卡在 2（静默后回到 53）、journald 吃 30% 内存（压到约 9 MB）、内置麦走 HFP 返回 0 字节（改用 USB 麦）；MIT · 0★
 
 **硬件与外壳**
 
 - [iyegoroff/milkv-duo-s-case](https://github.com/iyegoroff/milkv-duo-s-case) — Duo S 参数化 3D 打印外壳 · 12★
 - [pauleffect90/MilkVDuoKicad](https://github.com/pauleffect90/MilkVDuoKicad) — KiCad 符号与封装 · 4★
 - [Tosainu/milkv-duo-iob](https://github.com/Tosainu/milkv-duo-iob) — IO 扩展板设计文件
+- [ambraglow/milkv-pi-template](https://github.com/ambraglow/milkv-pi-template) — Milk-V Duo 的树莓派 Zero HAT 尺寸 KiCad 模板：Duo 原理图符号与封装库（`MilkV_Duo.kicad_sym` / `MilkV_Duo.pretty`），加上一块按 Pi Zero v1.3 HAT 定位孔画好的底板工程 · 0★
 
 ---
 
