@@ -19,7 +19,7 @@ Milk-V Duo 系列所有能找到的资源，尽量都收在这一页：官方文
 
 **Duo S 的四种组合**：eMMC 焊不焊 × Wi-Fi 模块焊不焊，共四种 SKU。买的时候看清楚商品页写的是哪一种。
 
-镜像**只按启动介质区分**（`-sd` / `-emmc`），不按 Wi-Fi 区分 —— 官方 v2.0.1 的七个资产里没有任何带 wifi 字样的镜像（见下表）。所以：
+镜像**只按启动介质区分**（`-sd` / `-emmc`），不按 Wi-Fi 区分 —— 官方 v2.0.2 的七个资产里没有任何带 wifi 字样的镜像（见下表）。所以：
 
 - 有 / 无 Wi-Fi 的 Duo S 刷同一份镜像，无线功能靠的是板上有没有那颗模块
 - 有 eMMC 的板子既可以刷 `-sd` 从 TF 卡启动，也可以刷 `-emmc` 烧到板载存储
@@ -77,17 +77,19 @@ Duo S 那两个是**同一个商品的两个 SKU**（`id` 相同、`skuId` 不�
 
 官方镜像全部基于 Buildroot，分 V1 / V2 两条线。**64 MB 的 Duo 建议用 V1**（V2 的 AI 示例在 64 MB 上跑不动）；Duo 256M 与 Duo S 用 V2。
 
-### V2（推荐给 Duo 256M / Duo S）· [v2.0.1，2025-05-30](https://github.com/milkv-duo/duo-buildroot-sdk-v2/releases)
+### V2（推荐给 Duo 256M / Duo S）· [v2.0.2，2026-12-25](https://github.com/milkv-duo/duo-buildroot-sdk-v2/releases)
 
 | 资产文件 | 板型 | 启动介质 | C 库 / 架构 |
 | --- | --- | --- | --- |
-| `milkv-duo-musl-riscv64-sd_v2.0.1.img.zip` | Duo | TF 卡 | musl / riscv64 |
-| `milkv-duo256m-musl-riscv64-sd_v2.0.1.img.zip` | Duo 256M | TF 卡 | musl / riscv64 |
-| `milkv-duo256m-glibc-arm64-sd_v2.0.1.img.zip` | Duo 256M | TF 卡 | glibc / arm64（走 A53） |
-| `milkv-duos-musl-riscv64-sd_v2.0.1.img.zip` | Duo S | TF 卡 | musl / riscv64 |
-| `milkv-duos-glibc-arm64-sd_v2.0.1.img.zip` | Duo S | TF 卡 | glibc / arm64（走 A53） |
-| `milkv-duos-musl-riscv64-emmc_v2.0.1.zip` | Duo S（需 eMMC） | 板载 eMMC | musl / riscv64 |
-| `milkv-duos-glibc-arm64-emmc_v2.0.1.zip` | Duo S（需 eMMC） | 板载 eMMC | glibc / arm64 |
+| `milkv-duo-musl-riscv64-sd_v2.0.2.img.zip` | Duo | TF 卡 | musl / riscv64 |
+| `milkv-duo256m-musl-riscv64-sd_v2.0.2.img.zip` | Duo 256M | TF 卡 | musl / riscv64 |
+| `milkv-duo256m-glibc-arm64-sd_v2.0.2.img.zip` | Duo 256M | TF 卡 | glibc / arm64（走 A53） |
+| `milkv-duos-musl-riscv64-sd_v2.0.2.img.zip` | Duo S | TF 卡 | musl / riscv64 |
+| `milkv-duos-glibc-arm64-sd_v2.0.2.img.zip` | Duo S | TF 卡 | glibc / arm64（走 A53） |
+| `milkv-duos-musl-riscv64-emmc_v2.0.2.zip` | Duo S（需 eMMC） | 板载 eMMC | musl / riscv64 |
+| `milkv-duos-glibc-arm64-emmc_v2.0.2.zip` | Duo S（需 eMMC） | 板载 eMMC | glibc / arm64 |
+
+v2.0.2（2026-12-25）的七个资产与 v2.0.1 一一对应，只是文件名里的版本号换成了 `v2.0.2`；官方 release notes 的 Change log 与 Known Issues 两节仍只有占位符 `...`。
 
 ### V1 · [v1.1.4，2024-11-22](https://github.com/milkv-duo/duo-buildroot-sdk/releases)
 

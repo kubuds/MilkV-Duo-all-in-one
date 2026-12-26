@@ -19,7 +19,7 @@ Milk-V Duo シリーズで見つけられるリソースは、できるだけこ
 
 **Duo S の 4 つの組み合わせ**：eMMC の実装あり / なし × Wi-Fi モジュールの実装あり / なしで、全部で 4 つの SKU があります。購入時は、商品ページにどれが書かれているかをよく確認してください。
 
-イメージは**起動メディアだけで区別**され（`-sd` / `-emmc`）、Wi-Fi では区別されません —— 公式 v2.0.1 の 7 つのアセットにも、wifi という文字を含むイメージは 1 つもありません（下表参照）。したがって：
+イメージは**起動メディアだけで区別**され（`-sd` / `-emmc`）、Wi-Fi では区別されません —— 公式 v2.0.2 の 7 つのアセットにも、wifi という文字を含むイメージは 1 つもありません（下表参照）。したがって：
 
 - Wi-Fi あり / なしの Duo S は同じイメージを書き込みます。無線機能は、基板上にそのモジュールがあるかどうかで決まります
 - eMMC ありのボードは、`-sd` イメージを書き込んで TF カードから起動することも、`-emmc` イメージをオンボードストレージに書き込むこともできます
@@ -77,17 +77,19 @@ Duo S の 2 件は**同一商品の別 SKU** です（`id` が同じで `skuId` 
 
 公式イメージはすべて Buildroot ベースで、V1 / V2 の 2 系統に分かれます。**64 MB の Duo には V1 をおすすめします**（V2 の AI サンプルは 64 MB では動きません）。Duo 256M と Duo S は V2 を使います。
 
-### V2（Duo 256M / Duo S に推奨）· [v2.0.1、2025-05-30](https://github.com/milkv-duo/duo-buildroot-sdk-v2/releases)
+### V2（Duo 256M / Duo S に推奨）· [v2.0.2、2026-12-25](https://github.com/milkv-duo/duo-buildroot-sdk-v2/releases)
 
 | アセットファイル | ボード | 起動メディア | C ライブラリ / アーキテクチャ |
 | --- | --- | --- | --- |
-| `milkv-duo-musl-riscv64-sd_v2.0.1.img.zip` | Duo | TF カード | musl / riscv64 |
-| `milkv-duo256m-musl-riscv64-sd_v2.0.1.img.zip` | Duo 256M | TF カード | musl / riscv64 |
-| `milkv-duo256m-glibc-arm64-sd_v2.0.1.img.zip` | Duo 256M | TF カード | glibc / arm64（A53 経由） |
-| `milkv-duos-musl-riscv64-sd_v2.0.1.img.zip` | Duo S | TF カード | musl / riscv64 |
-| `milkv-duos-glibc-arm64-sd_v2.0.1.img.zip` | Duo S | TF カード | glibc / arm64（A53 経由） |
-| `milkv-duos-musl-riscv64-emmc_v2.0.1.zip` | Duo S（eMMC 必須） | オンボード eMMC | musl / riscv64 |
-| `milkv-duos-glibc-arm64-emmc_v2.0.1.zip` | Duo S（eMMC 必須） | オンボード eMMC | glibc / arm64 |
+| `milkv-duo-musl-riscv64-sd_v2.0.2.img.zip` | Duo | TF カード | musl / riscv64 |
+| `milkv-duo256m-musl-riscv64-sd_v2.0.2.img.zip` | Duo 256M | TF カード | musl / riscv64 |
+| `milkv-duo256m-glibc-arm64-sd_v2.0.2.img.zip` | Duo 256M | TF カード | glibc / arm64（A53 経由） |
+| `milkv-duos-musl-riscv64-sd_v2.0.2.img.zip` | Duo S | TF カード | musl / riscv64 |
+| `milkv-duos-glibc-arm64-sd_v2.0.2.img.zip` | Duo S | TF カード | glibc / arm64（A53 経由） |
+| `milkv-duos-musl-riscv64-emmc_v2.0.2.zip` | Duo S（eMMC 必須） | オンボード eMMC | musl / riscv64 |
+| `milkv-duos-glibc-arm64-emmc_v2.0.2.zip` | Duo S（eMMC 必須） | オンボード eMMC | glibc / arm64 |
+
+v2.0.2（2026-12-25）の 7 つのアセットは v2.0.1 と 1 対 1 に対応しており、ファイル名のバージョンが `v2.0.2` になっただけです。公式リリースノートの Change log と Known Issues の各節は、まだプレースホルダー（`...`）のままです。
 
 ### V1 · [v1.1.4、2024-11-22](https://github.com/milkv-duo/duo-buildroot-sdk/releases)
 

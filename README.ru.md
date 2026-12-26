@@ -19,7 +19,7 @@
 
 **Четыре комбинации Duo S**: с припаянным eMMC или без него × с припаянным модулем Wi-Fi или без него — всего четыре SKU. При покупке уточняйте, какой именно вариант указан на странице товара.
 
-Образы **различаются только по носителю загрузки** (`-sd` / `-emmc`) и не различаются по наличию Wi-Fi: среди семи файлов официального релиза v2.0.1 нет ни одного образа со словом wifi в имени (см. таблицу ниже). Отсюда следует:
+Образы **различаются только по носителю загрузки** (`-sd` / `-emmc`) и не различаются по наличию Wi-Fi: среди семи файлов официального релиза v2.0.2 нет ни одного образа со словом wifi в имени (см. таблицу ниже). Отсюда следует:
 
 - Платы Duo S с Wi-Fi и без него прошиваются одним и тем же образом: беспроводная связь работает только при наличии припаянного модуля на плате
 - Плату с eMMC можно прошить образом `-sd` и загружаться с карты TF, а можно образом `-emmc` — в бортовую память
@@ -77,17 +77,19 @@
 
 Все официальные образы основаны на Buildroot и делятся на две ветки — V1 и V2. **Для Duo с 64 МБ рекомендуется V1** (примеры ИИ из V2 на 64 МБ не работают); для Duo 256M и Duo S используется V2.
 
-### V2 (рекомендуется для Duo 256M / Duo S) · [v2.0.1, 2025-05-30](https://github.com/milkv-duo/duo-buildroot-sdk-v2/releases)
+### V2 (рекомендуется для Duo 256M / Duo S) · [v2.0.2, 2026-12-25](https://github.com/milkv-duo/duo-buildroot-sdk-v2/releases)
 
 | Файл образа | Плата | Носитель загрузки | C-библиотека / архитектура |
 | --- | --- | --- | --- |
-| `milkv-duo-musl-riscv64-sd_v2.0.1.img.zip` | Duo | карта TF | musl / riscv64 |
-| `milkv-duo256m-musl-riscv64-sd_v2.0.1.img.zip` | Duo 256M | карта TF | musl / riscv64 |
-| `milkv-duo256m-glibc-arm64-sd_v2.0.1.img.zip` | Duo 256M | карта TF | glibc / arm64 (через A53) |
-| `milkv-duos-musl-riscv64-sd_v2.0.1.img.zip` | Duo S | карта TF | musl / riscv64 |
-| `milkv-duos-glibc-arm64-sd_v2.0.1.img.zip` | Duo S | карта TF | glibc / arm64 (через A53) |
-| `milkv-duos-musl-riscv64-emmc_v2.0.1.zip` | Duo S (требуется eMMC) | eMMC на плате | musl / riscv64 |
-| `milkv-duos-glibc-arm64-emmc_v2.0.1.zip` | Duo S (требуется eMMC) | eMMC на плате | glibc / arm64 |
+| `milkv-duo-musl-riscv64-sd_v2.0.2.img.zip` | Duo | карта TF | musl / riscv64 |
+| `milkv-duo256m-musl-riscv64-sd_v2.0.2.img.zip` | Duo 256M | карта TF | musl / riscv64 |
+| `milkv-duo256m-glibc-arm64-sd_v2.0.2.img.zip` | Duo 256M | карта TF | glibc / arm64 (через A53) |
+| `milkv-duos-musl-riscv64-sd_v2.0.2.img.zip` | Duo S | карта TF | musl / riscv64 |
+| `milkv-duos-glibc-arm64-sd_v2.0.2.img.zip` | Duo S | карта TF | glibc / arm64 (через A53) |
+| `milkv-duos-musl-riscv64-emmc_v2.0.2.zip` | Duo S (требуется eMMC) | eMMC на плате | musl / riscv64 |
+| `milkv-duos-glibc-arm64-emmc_v2.0.2.zip` | Duo S (требуется eMMC) | eMMC на плате | glibc / arm64 |
+
+Семь файлов v2.0.2 (2026-12-25) соответствуют файлам v2.0.1 один к одному — в именах файлов изменилась только версия на `v2.0.2`; разделы Change log и Known Issues в официальных примечаниях к релизу пока остаются заглушками (`...`).
 
 ### V1 · [v1.1.4, 2024-11-22](https://github.com/milkv-duo/duo-buildroot-sdk/releases)
 
