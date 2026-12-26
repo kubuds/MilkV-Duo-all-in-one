@@ -19,7 +19,7 @@ This page does not copy or mirror any firmware or documentation — it only give
 
 **The four Duo S combinations**: eMMC soldered or not × Wi-Fi module soldered or not, four SKUs in total. When buying, check carefully which one the product page is selling.
 
-Images are **split only by boot medium** (`-sd` / `-emmc`), not by Wi-Fi — none of the seven assets in official v2.0.1 has "wifi" in its name (see the table below). So:
+Images are **split only by boot medium** (`-sd` / `-emmc`), not by Wi-Fi — none of the seven assets in official v2.0.2 has "wifi" in its name (see the table below). So:
 
 - Duo S boards with and without Wi-Fi flash the same image; wireless works only if that module is physically on the board
 - A board that has eMMC can flash `-sd` to boot from a TF card, or flash `-emmc` to write to onboard storage
@@ -77,17 +77,19 @@ This is the only commercial part of the page; everything else points at upstream
 
 All official images are Buildroot-based and come in two lines, V1 and V2. **For the 64 MB Duo, use V1** (V2's AI samples will not run on 64 MB); Duo 256M and Duo S use V2.
 
-### V2 (recommended for Duo 256M / Duo S) · [v2.0.1, 2025-05-30](https://github.com/milkv-duo/duo-buildroot-sdk-v2/releases)
+### V2 (recommended for Duo 256M / Duo S) · [v2.0.2, 2026-12-25](https://github.com/milkv-duo/duo-buildroot-sdk-v2/releases)
 
 | Asset file | Board | Boot medium | C library / architecture |
 | --- | --- | --- | --- |
-| `milkv-duo-musl-riscv64-sd_v2.0.1.img.zip` | Duo | TF card | musl / riscv64 |
-| `milkv-duo256m-musl-riscv64-sd_v2.0.1.img.zip` | Duo 256M | TF card | musl / riscv64 |
-| `milkv-duo256m-glibc-arm64-sd_v2.0.1.img.zip` | Duo 256M | TF card | glibc / arm64 (via the A53) |
-| `milkv-duos-musl-riscv64-sd_v2.0.1.img.zip` | Duo S | TF card | musl / riscv64 |
-| `milkv-duos-glibc-arm64-sd_v2.0.1.img.zip` | Duo S | TF card | glibc / arm64 (via the A53) |
-| `milkv-duos-musl-riscv64-emmc_v2.0.1.zip` | Duo S (eMMC required) | Onboard eMMC | musl / riscv64 |
-| `milkv-duos-glibc-arm64-emmc_v2.0.1.zip` | Duo S (eMMC required) | Onboard eMMC | glibc / arm64 |
+| `milkv-duo-musl-riscv64-sd_v2.0.2.img.zip` | Duo | TF card | musl / riscv64 |
+| `milkv-duo256m-musl-riscv64-sd_v2.0.2.img.zip` | Duo 256M | TF card | musl / riscv64 |
+| `milkv-duo256m-glibc-arm64-sd_v2.0.2.img.zip` | Duo 256M | TF card | glibc / arm64 (via the A53) |
+| `milkv-duos-musl-riscv64-sd_v2.0.2.img.zip` | Duo S | TF card | musl / riscv64 |
+| `milkv-duos-glibc-arm64-sd_v2.0.2.img.zip` | Duo S | TF card | glibc / arm64 (via the A53) |
+| `milkv-duos-musl-riscv64-emmc_v2.0.2.zip` | Duo S (eMMC required) | Onboard eMMC | musl / riscv64 |
+| `milkv-duos-glibc-arm64-emmc_v2.0.2.zip` | Duo S (eMMC required) | Onboard eMMC | glibc / arm64 |
+
+The seven assets of v2.0.2 (2026-12-25) match v2.0.1 one for one — only the version in the file names changed to `v2.0.2`; the Change log and Known Issues sections of the official release notes are still placeholders (`...`).
 
 ### V1 · [v1.1.4, 2024-11-22](https://github.com/milkv-duo/duo-buildroot-sdk/releases)
 

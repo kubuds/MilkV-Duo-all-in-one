@@ -19,7 +19,7 @@ Milk-V Duo 系列所有能找到的資源，盡量都收在這一頁：官方文
 
 **Duo S 的四種組合**：eMMC 焊不焊 × Wi-Fi 模組焊不焊，共四種 SKU。買的時候看清楚商品頁寫的是哪一種。
 
-映像檔**只按開機媒體區分**（`-sd` / `-emmc`），不按 Wi-Fi 區分 —— 官方 v2.0.1 的七個資產裡沒有任何帶 wifi 字樣的映像檔（見下表）。所以：
+映像檔**只按開機媒體區分**（`-sd` / `-emmc`），不按 Wi-Fi 區分 —— 官方 v2.0.2 的七個資產裡沒有任何帶 wifi 字樣的映像檔（見下表）。所以：
 
 - 有 / 無 Wi-Fi 的 Duo S 刷同一份映像檔，無線功能靠的是板上有沒有那顆模組
 - 有 eMMC 的板子既可以刷 `-sd` 從 TF 卡開機，也可以刷 `-emmc` 燒到板載儲存
@@ -77,17 +77,19 @@ Duo S 那兩個是**同一個商品的兩個 SKU**（`id` 相同、`skuId` 不�
 
 官方映像檔全部基於 Buildroot，分 V1 / V2 兩條線。**64 MB 的 Duo 建議用 V1**（V2 的 AI 範例在 64 MB 上跑不動）；Duo 256M 與 Duo S 用 V2。
 
-### V2（推薦給 Duo 256M / Duo S）· [v2.0.1，2025-05-30](https://github.com/milkv-duo/duo-buildroot-sdk-v2/releases)
+### V2（推薦給 Duo 256M / Duo S）· [v2.0.2，2026-12-25](https://github.com/milkv-duo/duo-buildroot-sdk-v2/releases)
 
 | 資產檔案 | 板型 | 開機媒體 | C 函式庫 / 架構 |
 | --- | --- | --- | --- |
-| `milkv-duo-musl-riscv64-sd_v2.0.1.img.zip` | Duo | TF 卡 | musl / riscv64 |
-| `milkv-duo256m-musl-riscv64-sd_v2.0.1.img.zip` | Duo 256M | TF 卡 | musl / riscv64 |
-| `milkv-duo256m-glibc-arm64-sd_v2.0.1.img.zip` | Duo 256M | TF 卡 | glibc / arm64（走 A53） |
-| `milkv-duos-musl-riscv64-sd_v2.0.1.img.zip` | Duo S | TF 卡 | musl / riscv64 |
-| `milkv-duos-glibc-arm64-sd_v2.0.1.img.zip` | Duo S | TF 卡 | glibc / arm64（走 A53） |
-| `milkv-duos-musl-riscv64-emmc_v2.0.1.zip` | Duo S（需 eMMC） | 板載 eMMC | musl / riscv64 |
-| `milkv-duos-glibc-arm64-emmc_v2.0.1.zip` | Duo S（需 eMMC） | 板載 eMMC | glibc / arm64 |
+| `milkv-duo-musl-riscv64-sd_v2.0.2.img.zip` | Duo | TF 卡 | musl / riscv64 |
+| `milkv-duo256m-musl-riscv64-sd_v2.0.2.img.zip` | Duo 256M | TF 卡 | musl / riscv64 |
+| `milkv-duo256m-glibc-arm64-sd_v2.0.2.img.zip` | Duo 256M | TF 卡 | glibc / arm64（走 A53） |
+| `milkv-duos-musl-riscv64-sd_v2.0.2.img.zip` | Duo S | TF 卡 | musl / riscv64 |
+| `milkv-duos-glibc-arm64-sd_v2.0.2.img.zip` | Duo S | TF 卡 | glibc / arm64（走 A53） |
+| `milkv-duos-musl-riscv64-emmc_v2.0.2.zip` | Duo S（需 eMMC） | 板載 eMMC | musl / riscv64 |
+| `milkv-duos-glibc-arm64-emmc_v2.0.2.zip` | Duo S（需 eMMC） | 板載 eMMC | glibc / arm64 |
+
+v2.0.2（2026-12-25）的七個資產與 v2.0.1 一一對應，只是檔名裡的版本號換成了 `v2.0.2`；官方 release notes 的 Change log 與 Known Issues 兩節仍只有佔位符 `...`。
 
 ### V1 · [v1.1.4，2024-11-22](https://github.com/milkv-duo/duo-buildroot-sdk/releases)
 
