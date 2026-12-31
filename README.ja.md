@@ -135,6 +135,7 @@ v2.0.2（2026-12-25）の 7 つのアセットは v2.0.1 と 1 対 1 に対応�
 
 - [Fedora 41 ミラーサイト](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/DuoS/images/latest/) —— デフォルトのアカウントは `root`、パスワードは `riscv`
 - [Debian（scpcom）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— `root`/`rv` と `debian`/`rv` の 2 組のアカウント、現在 v1.9.36（2026-12-30）
+- [Debian 13（CorBian）](https://github.com/corcor-org/CorBian) —— Duo S 専用、Debian 13（Trixie）riscv64。カーネル 7.3.10 上でビッグコアの Linux と C906L の RTOS が並行動作。GPG 署名付き APT リポジトリ、`corbian-doctor` / `corbian-update`（更新前バックアップ・パッケージ単位ロールバック）、`corbian-boot-config` を備える。最新 v0.2.0-rc2（2026-12-29）：SD イメージ `CorBian-DuoS-riscv64-sd.img.xz`、eMMC USB 書き込みバンドル、`SHA256SUMS`
 - [NuttX（lupyuen）](https://github.com/lupyuen/nuttx-sg2000/releases) —— Duo S で NuttX を動かす既成イメージ
 - [Armbian](https://www.armbian.com/milkv-duos-arm/) · [RISC-V 版](https://www.armbian.com/milkv-duos-riscv/) —— 2026-11-25 の 26.11.3 でコミュニティ支援（CSC）から公式 Standard に昇格：ARM 版と RISC-V 版の 2 種類のイメージ、edge カーネル 7.3.6、Ubuntu 26.04 / Debian 13 Minimal
 
@@ -399,6 +400,7 @@ v2.0.2（2026-12-25）の 7 つのアセットは v2.0.1 と 1 対 1 に対応�
 - [logicethos/Milk-V_Duo_Linux2SD](https://github.com/logicethos/Milk-V_Duo_Linux2SD) — ビルドして直接カードに書き込み · 21★
 - [RawFish69/ubuntu-milkv-duos](https://github.com/RawFish69/ubuntu-milkv-duos) — Duo S Ubuntu 22.04
 - [draftbottle/Milkv-duo-openwrt](https://github.com/draftbottle/Milkv-duo-openwrt) — VizOS ベースの OpenWrt
+- [draftbottle/milkv-duos-feeds](https://github.com/draftbottle/milkv-duos-feeds) — Duo S（SG2000 / CV1813H）向けのサードパーティ OpenWrt feed。ARM64（Cortex-A53、target `sophgo/cv1813h_arm64`）と RISC-V（C906、`sophgo/cv1813h`）の 2 コア分をそれぞれ提供。OpenWrt 25.12.7 と mainline Linux 7.3 をベースに、LuCI、dnsmasq、firewall4、AIC8800 SDIO WiFi ファームウェアを含む。カーネル 7.3 は 25.12.7 付属のバージョンではないため、`generic/` のカーネル設定と `patches/` のパッケージングパッチも別途入れる必要がある。SD カードのレイアウトは 128 MiB FAT boot と 320 MiB ext4 rootfs で、`milkv-duo-arm64.img` / `milkv-duo-riscv64.img` を生成。OpenWrt 公式 feed ではない · 0★
 - [Pillar1989/VizOS](https://github.com/Pillar1989/VizOS) — OpenWrt / VizOS プロジェクト
 - [georgewhewell/nixos-nanokvm](https://github.com/georgewhewell/nixos-nanokvm) — SG2000/SG2002 の NixOS 設定
 - [kinsamanka/meta-milkv](https://github.com/kinsamanka/meta-milkv) — Yocto / OpenEmbedded レイヤー
@@ -407,6 +409,7 @@ v2.0.2（2026-12-25）の 7 つのアセットは v2.0.1 と 1 対 1 に対応�
 - [queenkjuul/milkv-duo-snap](https://github.com/queenkjuul/milkv-duo-snap) — `ubuntu-image classic` で Ubuntu の SD カードを作るための gadget snap。Duo S と Duo 256M それぞれに `-src`（ビルド用）とプリビルドブランチ（`duos` / `duo256m`）があり、YAML で `type: prebuilt` として参照すればそのままカードを作れる。ベースイメージのレシピは同一作者の `milkv-duo-ubuntu` · 0★
 - [slopization/linux-cv181x-sodoport-debian](https://github.com/slopization/linux-cv181x-sodoport-debian) — Duo 256M（SG2002 系、NanoKVM PCIe を含む）向け Linux 7.1 の Debian カーネルパッケージレシピ：カーネル本体は同一作者の `linux-cv181x-sodoport` リポジトリ `cv181x` ブランチ（v7.3 ベース。カメラ、pinctrl、Ethernet、CV1800B のウォッチドッグノード、Wave420L など 8 つのハードウェアコミットをトピックブランチとして積み上げ）、NanoKVM PCIe のボード DTS とウォッチドッグ有効化はソースブランチに載せず `debian/patches` で持つ · 0★
 - [TechnoTUT/milkv-duo-debian](https://github.com/TechnoTUT/milkv-duo-debian) — Duo 64MB（CV1800B）向け Debian 13（trixie、riscv64）SD カード作成スクリプトと既成イメージ：v0.2.0（2026-12-14）以降は既定でメインライン Linux 6.12 LTS（OpenWrt CV18xx パッチ + 6.18 からバックポートした USB PHY ドライバ、dwc2 ペリフェラルモードと内部 DMA、`gpio-leds` ユーザー LED）、ブートチェーンはベンダー SDK で FSBL / OpenSBI / U-Boot を生成し、root ファイルシステムは `mmdebstrap` で構築；ION を 0 にして 64MB のうち約 33MB 使用可能、起動後約 20MB 使用、Dropbear は接続ごとに起動（ホスト鍵は ed25519 のみ）、root パスワードは SHA-512 ハッシュ（Debian 既定の yescrypt はこのボードで 1 回の照合に 1 分以上かかる）、USB-C は NCM アダプタ（ボード `192.168.42.1`、Windows 10 は RNDIS）、zram swap 付き；メインラインカーネルはシングルコア向けにビルドされカメラ / TPU は使えず、`DMX_CORE=small` で UART2 を C906L の TOPPERS/ASP3 DMX512 用に空けられる（同作者の dmx-gateway を参照）；v0.1.0（2026-12-13）と v0.2.0（2026-12-14）に約 1.2GB の既成 `.img.xz` + `SHA256SUMS` あり、実機で起動確認済み · 0★
+- [corcor-org/CorBian](https://github.com/corcor-org/CorBian) — Duo S（SG2000）向け Debian 13（Trixie）ディストリビューション：Linux 7.3.10 上で C906 が Linux、C906L が RTOS を並行実行（CMDQU mailbox は 1000/1000 往復、負荷時 5000/5000 応答ともエラー 0）、TPU カーネル統合（`cv181x_tpu`、DMA-BUF/CMA）と実験的なオプトイン XTheadVector カーネルチャネル（VLEN 128、ボードチェック 24/24、ベンチマーク 32/32）を搭載。ユーザーランドは固定した公式 Debian スナップショットから取り、Duo S 専用のカーネル・デバイスツリー・initramfs・起動／復旧コンポーネントだけを追加。GPG 署名付き APT リポジトリと再現可能な基本パッケージに加え、`corbian-doctor`、`corbian-update`（更新前バックアップ、ファイル／パッケージ単位ロールバック）、`corbian-stock-rollback`、`corbian-boot-config` を同梱。v0.2.0-rc2（2026-12-29、build final-20261229c）は C906L heartbeat の eMMC FIP 修正と `corbian-platform` 0.1.10（アップグレード時に WiFi 設定を保持）を含み、Release で SD イメージ `CorBian-DuoS-riscv64-sd.img.xz`（約 100 MB）、eMMC USB 書き込みバンドル（約 134 MB）、`SHA256SUMS` を配布 · 0★
 
 **RTOS とベアメタル**
 
@@ -439,6 +442,7 @@ v2.0.2（2026-12-25）の 7 つのアセットは v2.0.1 と 1 対 1 に対応�
 - [kitnerboy/milkv-duo-buildroot](https://github.com/kitnerboy/milkv-duo-buildroot) — メインライン流の Buildroot BSP
 - [jorgencorrea/milkv-duos-v2](https://github.com/jorgencorrea/milkv-duos-v2) — SDK V2 に Arduino サポートを戻す取り組み：v1 の `arduino` ブランチにあった `cvitek_remoteproc` ドライバ、予約メモリ領域と `c906l_rproc` デバイスツリーノード、`burnd` デーモンを 3 本の `git am` 用パッチにまとめたもの。Duo S の実機で SSH・シリアル・スケッチ転送まで確認済み、pinpong 対応は進行中 · 0★
 - [prejudicing/triton2tpu](https://github.com/prejudicing/triton2tpu) — Triton2TPU（v0.2.0rc1）：対応する静的 Triton プログラムを CV181X / Duo S 向け展開パッケージへコンパイルする C++/MLIR コンパイラ。Python フロントエンドが TTIR、呼び出し契約、凍結重みを出力し、C++/MLIR が SSA、メモリアクセス、Mask、ループ、リダクションを解析して Top IR を生成、公式 TPU-MLIR バックエンドで BF16 `.cvimodel` を出力します（ONNX インポート不要）。適応済み Triton ResNet18 は実機検証済みで、2026-12-05 には 1000 枚の実機比較で公式 ONNX 経路と Top-1 57.4%、予測一致率 99.8% を確認。TTIR/Top/TPU/バックエンド IR とビルドログを保持 · 0★
+- [Muhammad-Yunus/DuoS_Vision_Studio](https://github.com/Muhammad-Yunus/DuoS_Vision_Studio) — Duo S 向けのビジュアル組み込み IDE。React Flow のキャンバス上で OV5647 → VI → ISP → VPSS → TPU/NMS → OSD → VENC → RTSP → Mailbox/IPC と FreeRTOS/8051 の異種パイプラインを組み、リアルタイム DRC（バス互換、ビッグコア／リトルコア／8051 のドメイン分離、J3/J4 pinmux の衝突、256 MB ION 予算）、マルチコアのコード生成（`main.c`、`CMakeLists.txt`、`pinmux_setup.sh`、`freertos_app.c`、`mcu8051_main.c`、Monaco での手修正を保持）、TPU モデル管理（`.cvimodel`/`.onnx`/`.pt` のアップロードと TPU-MLIR 変換スクリプト）、Web Serial による UART 端末、RTSP プローブ、SSH/SCP デプロイを備える。ホストは Linux または Windows + WSL 2 · 1★
 
 **ドライバとペリフェラル**
 

@@ -135,6 +135,7 @@ v2.0.2（2026-12-25）的七个资产与 v2.0.1 一一对应，只是文件名�
 
 - [Fedora 41 镜像站](https://mirror.iscas.ac.cn/fedora-riscv/dl/Milk-V/DuoS/images/latest/) —— 默认账号 `root` / 密码 `riscv`
 - [Debian（scpcom）](https://github.com/scpcom/sophgo-sg200x-debian/releases) —— `root`/`rv` 与 `debian`/`rv` 两套账号；当前 v1.9.36（2026-12-30）
+- [Debian 13（CorBian）](https://github.com/corcor-org/CorBian) —— Duo S 专用，Debian 13（Trixie）riscv64，内核 7.3.10 上大核 Linux 与小核 C906L RTOS 双核并行；带 GPG 签名 APT 源、`corbian-doctor` / `corbian-update`（升级前备份、包级回滚）与 `corbian-boot-config`；最新 v0.2.0-rc2（2026-12-29）：SD 镜像 `CorBian-DuoS-riscv64-sd.img.xz`、eMMC USB 刷写包与 `SHA256SUMS`
 - [NuttX（lupyuen）](https://github.com/lupyuen/nuttx-sg2000/releases) —— 在 Duo S 上跑 NuttX 的现成镜像
 - [Armbian](https://www.armbian.com/milkv-duos-arm/) · [RISC-V 版](https://www.armbian.com/milkv-duos-riscv/) —— 2026-11-25 的 26.11.3 起从社区支持（CSC）升为官方 Standard：ARM 与 RISC-V 两套镜像，edge 内核 7.3.6，Ubuntu 26.04 / Debian 13 Minimal
 
@@ -399,6 +400,7 @@ v2.0.2（2026-12-25）的七个资产与 v2.0.1 一一对应，只是文件名�
 - [logicethos/Milk-V_Duo_Linux2SD](https://github.com/logicethos/Milk-V_Duo_Linux2SD) — 构建并直接写卡 · 21★
 - [RawFish69/ubuntu-milkv-duos](https://github.com/RawFish69/ubuntu-milkv-duos) — Duo S Ubuntu 22.04
 - [draftbottle/Milkv-duo-openwrt](https://github.com/draftbottle/Milkv-duo-openwrt) — 基于 VizOS 的 OpenWrt
+- [draftbottle/milkv-duos-feeds](https://github.com/draftbottle/milkv-duos-feeds) — Duo S（SG2000 / CV1813H）的第三方 OpenWrt feed，ARM64（Cortex-A53，target `sophgo/cv1813h_arm64`）与 RISC-V（C906，`sophgo/cv1813h`）两核各出一版：基于 OpenWrt 25.12.7 与 mainline Linux 7.3，带 LuCI、dnsmasq、firewall4 与 AIC8800 SDIO WiFi 固件；内核 7.3 不在 25.12.7 自带版本里，需另装 `generic/` 的内核配置与 `patches/` 打包补丁；SD 卡布局为 128 MiB FAT boot + 320 MiB ext4 rootfs，分别产出 `milkv-duo-arm64.img` 与 `milkv-duo-riscv64.img`；非 OpenWrt 官方 feed · 0★
 - [Pillar1989/VizOS](https://github.com/Pillar1989/VizOS) — OpenWrt / VizOS 项目
 - [georgewhewell/nixos-nanokvm](https://github.com/georgewhewell/nixos-nanokvm) — SG2000/SG2002 的 NixOS 配置
 - [kinsamanka/meta-milkv](https://github.com/kinsamanka/meta-milkv) — Yocto / OpenEmbedded 层
@@ -407,6 +409,7 @@ v2.0.2（2026-12-25）的七个资产与 v2.0.1 一一对应，只是文件名�
 - [queenkjuul/milkv-duo-snap](https://github.com/queenkjuul/milkv-duo-snap) — 用 `ubuntu-image classic` 出 Ubuntu 卡的 gadget snap：Duo S 与 Duo 256M 各有一套 `-src`（构建用）和预构建分支（`duos` / `duo256m`，在 YAML 里按 `type: prebuilt` 引用即可直接出卡），底包是同作者的 `milkv-duo-ubuntu` · 0★
 - [slopization/linux-cv181x-sodoport-debian](https://github.com/slopization/linux-cv181x-sodoport-debian) — Duo 256M（SG2002 家族，含 NanoKVM PCIe）的 Linux 7.1 Debian 内核打包配方：内核源码在同作者的 `linux-cv181x-sodoport` 仓库 `cv181x` 分支（基于 v7.3，摄像头、pinctrl、以太网、CV1800B 看门狗节点与 Wave420L 等八个硬件提交按主题分支堆叠），NanoKVM PCIe 的板级设备树与看门狗使能不进源码分支、改由 `debian/patches` 携带 · 0★
 - [TechnoTUT/milkv-duo-debian](https://github.com/TechnoTUT/milkv-duo-debian) — Duo 64MB（CV1800B）的 Debian 13（trixie，riscv64）出卡脚本与预构建镜像：v0.2.0（2026-12-14）起默认主线 Linux 6.12 LTS（OpenWrt CV18xx 补丁 + 从 6.18 回合的 USB PHY 驱动、dwc2 外设模式与内部 DMA、`gpio-leds` 用户 LED），引导链用厂商 SDK 出 FSBL / OpenSBI / U-Boot，根文件系统由 `mmdebstrap` 生成；ION 归零让 64MB 中约 33MB 可用、开机约 20MB 占用，Dropbear 按连接启动（仅 ed25519 主机密钥），root 密码存 SHA-512 哈希（默认 yescrypt 在这块板上校验一次要一分多钟），USB-C 作 NCM 网卡（板子 `192.168.42.1`，Windows 10 用 RNDIS），配 zram swap；主线内核按单核编译、相机 / TPU 不可用，另可 `DMX_CORE=small` 把 UART2 留给 C906L 跑 TOPPERS/ASP3 的 DMX512（见同作者 dmx-gateway）；v0.1.0（2026-12-13）与 v0.2.0（2026-12-14）均有约 1.2GB 的预构建 `.img.xz` + `SHA256SUMS`，真机验过启动 · 0★
+- [corcor-org/CorBian](https://github.com/corcor-org/CorBian) — Duo S（SG2000）的 Debian 13（Trixie）发行版：内核 7.3.10 上 C906 跑 Linux、C906L 跑 RTOS 双核并行（CMDQU mailbox 1000/1000 往返、负载下 5000/5000 应答均 0 错），集成 TPU 内核（`cv181x_tpu`，DMA-BUF/CMA）与实验性可选 XTheadVector 内核通道（VLEN 128，24/24 项板级检查、32/32 项基准），用户空间取自锁定版本的官方 Debian 快照、只补 Duo S 专属内核/设备树/initramfs/引导与恢复组件；GPG 签名 APT 源、可复现基础包，附 `corbian-doctor`、`corbian-update`（升级前备份、文件与包级回滚）、`corbian-stock-rollback`、`corbian-boot-config`；v0.2.0-rc2（2026-12-29，build final-20261229c）带了 C906L heartbeat 的 eMMC FIP 修复与 `corbian-platform` 0.1.10（升级保留 WiFi 配置），Release 给 SD 镜像 `CorBian-DuoS-riscv64-sd.img.xz`（约 100 MB）、eMMC USB 刷写包（约 134 MB）与 `SHA256SUMS` · 0★
 
 **RTOS 与裸机**
 
@@ -439,6 +442,7 @@ v2.0.2（2026-12-25）的七个资产与 v2.0.1 一一对应，只是文件名�
 - [kitnerboy/milkv-duo-buildroot](https://github.com/kitnerboy/milkv-duo-buildroot) — 主线风格 Buildroot BSP
 - [jorgencorrea/milkv-duos-v2](https://github.com/jorgencorrea/milkv-duos-v2) — 把 Arduino 支持补回 SDK V2：v1 的 `arduino` 分支缺的就是 `cvitek_remoteproc` 驱动、保留内存与 `c906l_rproc` 设备树节点、`burnd` 守护进程，这里做成 3 个可用 `git am` 套用的 patch，已在 Duo S 实机验证 SSH / 串口 / sketch 上传；pinpong 适配仍在进行 · 0★
 - [prejudicing/triton2tpu](https://github.com/prejudicing/triton2tpu) — Triton2TPU（v0.2.0rc1）：把受支持的静态 Triton 程序编译到 CV181X / Duo S 的 C++/MLIR 编译器——Python 前端导出 TTIR、调用契约与冻结权重，C++/MLIR 做 SSA、访存索引、Mask、循环与归约分析后生成 Top IR，再复用官方 TPU-MLIR 后端出 BF16 `.cvimodel`，不经过 ONNX 导入；已完成适配后的 Triton ResNet18 实板验证，2026-12-05 用 1000 张实板对照把官方 ONNX 与自研路线的 Top-1（均 57.4%）与预测一致率（99.8%）跑通，附 TTIR/Top/TPU/后端 IR 与编译日志 · 0★
+- [Muhammad-Yunus/DuoS_Vision_Studio](https://github.com/Muhammad-Yunus/DuoS_Vision_Studio) — Duo S 的可视化嵌入式 IDE：在 React Flow 画布上搭 OV5647 → VI → ISP → VPSS → TPU/NMS → OSD → VENC → RTSP → Mailbox/IPC 与 FreeRTOS/8051 的异构流水线，带实时 DRC（总线兼容、大核/小核/8051 域隔离、J3/J4 pinmux 冲突、256 MB ION 预算）、多核代码生成（`main.c`、`CMakeLists.txt`、`pinmux_setup.sh`、`freertos_app.c`、`mcu8051_main.c`，Monaco 编辑器保留手改）、TPU 模型管理（`.cvimodel`/`.onnx`/`.pt` 上传与 TPU-MLIR 转换脚本）、Web Serial 串口终端、RTSP 探测与 SSH/SCP 部署；宿主机 Linux 或 Windows + WSL 2 · 1★
 
 **驱动与外设**
 
